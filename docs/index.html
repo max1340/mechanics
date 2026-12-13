@@ -1,0 +1,3088 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light">
+<title>מאגר שאלות במכניקה · 52 שאלות מדורגות + 3 סימולציות מבחן</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<style>
+:root {
+  --bg-canvas: #F4F5F6;
+  --bg-paper: #FFFFFF;
+  --bg-sidebar: #F8F8F9;
+  --bg-subtle: #F7F8FA;
+  --bg-hover: #EFEFEF;
+  --text-primary: #18181B;
+  --text-secondary: #52525B;
+  --text-muted: #71717A;
+  --border-light: #E5E7EB;
+  --border-strong: #D4D4D8;
+  --accent-slate: #4A6580;
+  --accent-slate-bg: #F5F7FA;
+  --accent-trap: #9E6B47;
+  --accent-trap-bg: #FBF8F4;
+  --accent-check: #527363;
+  --accent-check-bg: #F5F8F6;
+  --accent-method: #7A8699;
+  --accent-method-bg: #F8F9FA;
+  --badge-easy-bg: #F2F6F3;
+  --badge-easy-fg: #3B5B46;
+  --badge-med-bg: #F4F6F9;
+  --badge-med-fg: #3B526B;
+  --badge-hard-bg: #FAF5F2;
+  --badge-hard-fg: #7D4933;
+  --badge-boss-bg: #F4F2F6;
+  --badge-boss-fg: #524266;
+  --font-sans: 'Inter', 'Heebo', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-he: 'Heebo', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  color-scheme: light;
+  overflow-x: clip;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 0.975rem;
+  line-height: 1.7;
+  text-align: start;
+  overflow-wrap: break-word;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+html[lang="he"] body {
+  font-family: var(--font-he);
+  line-height: 1.75;
+}
+
+h1,
+h2.chapter-title,
+h3.sec-title,
+h3.prob-title,
+h4.sub-title,
+.toc-title,
+thead th {
+  text-wrap: balance;
+}
+
+p,
+li,
+blockquote,
+figcaption {
+  text-wrap: pretty;
+}
+
+/* BiDi & KaTeX isolation */
+.katex {
+  direction: ltr;
+  unicode-bidi: isolate;
+  font-size: 1.04em;
+}
+
+.katex-display {
+  direction: ltr;
+  unicode-bidi: isolate;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-block: 0.4rem;
+  margin-block: 0.75rem;
+  max-inline-size: 100%;
+}
+
+.he {
+  direction: rtl;
+  unicode-bidi: isolate;
+  font-family: var(--font-he);
+  font-weight: 500;
+}
+
+.ltr {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+nav.toc-nav .ltr {
+  white-space: nowrap;
+}
+
+/* Page Shell Layout */
+.mobile-bar {
+  display: none;
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 40;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(8px);
+  border-block-end: 1px solid var(--border-light);
+  padding-block: 10px;
+  padding-inline: 16px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.mobile-bar-title {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.layout-shell {
+  display: grid;
+  grid-template-columns: 268px minmax(0, 1fr);
+  min-block-size: 100dvh;
+  align-items: stretch;
+}
+
+.layout-shell.is-sidebar-collapsed {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.layout-shell.is-sidebar-collapsed aside.toc {
+  display: none;
+}
+
+/* Edge-Docked Sidebar TOC */
+aside.toc {
+  position: sticky;
+  inset-block-start: 0;
+  block-size: 100dvh;
+  max-block-size: 100dvh;
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+  overscroll-behavior: contain;
+  background: #F6F7F8;
+  border: none;
+  border-inline-end: 1px solid var(--border-light);
+  border-radius: 0;
+  padding-block: 18px 28px;
+  padding-inline: 14px;
+  font-size: 0.85rem;
+}
+
+.toc-top-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.btn-icon {
+  padding-block: 4px;
+  padding-inline: 7px;
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.sidebar-open-btn {
+  position: fixed;
+  inset-block-start: 14px;
+  inset-inline-start: 14px;
+  z-index: 35;
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.08);
+}
+
+.sidebar-open-btn[hidden] {
+  display: none;
+}
+
+.toc-header {
+  padding-block-end: 12px;
+  margin-block-end: 12px;
+  border-block-end: 1px solid var(--border-light);
+}
+
+.toc-course {
+  font-size: 0.74rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-block-end: 4px;
+}
+
+.toc-title {
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0;
+  line-height: 1.35;
+}
+
+.toc-progress {
+  margin-block-start: 10px;
+  padding: 10px 12px;
+  background: var(--bg-paper);
+  border: 1px solid var(--border-light);
+  border-radius: 5px;
+}
+
+.toc-progress-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  margin-block-end: 6px;
+}
+
+.progress-track {
+  inline-size: 100%;
+  block-size: 6px;
+  background: var(--border-light);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  inline-size: 0%;
+  block-size: 100%;
+  background: var(--accent-slate);
+  transition: inline-size 0.25s ease;
+}
+
+.toc-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-block-start: 10px;
+}
+
+.btn-ui {
+  appearance: none;
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  background: var(--bg-paper);
+  border: 1px solid var(--border-strong);
+  border-radius: 4px;
+  padding-block: 5px;
+  padding-inline: 10px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  text-decoration: none;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.btn-ui:hover {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+.btn-ui[aria-pressed="true"],
+.btn-ui.is-active {
+  background: var(--accent-slate);
+  border-color: var(--accent-slate);
+  color: #FFFFFF;
+}
+
+nav.toc-nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+nav.toc-nav li {
+  margin-block: 2px;
+}
+
+nav.toc-nav a {
+  display: block;
+  padding-block: 5px;
+  padding-inline: 8px;
+  border-radius: 4px;
+  color: var(--text-secondary);
+  text-decoration: none;
+  line-height: 1.38;
+  transition: background-color 0.12s ease, color 0.12s ease;
+}
+
+nav.toc-nav a:hover {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+nav.toc-nav a.toc-sub {
+  padding-inline-start: 18px;
+  font-size: 0.81rem;
+  color: var(--text-muted);
+}
+
+nav.toc-nav a.active {
+  background: var(--accent-slate-bg);
+  color: var(--accent-slate);
+  font-weight: 600;
+}
+
+/* Workspace Canvas & A4 Paper Main Sheet */
+.workspace-canvas {
+  min-inline-size: 0;
+  padding-block: 28px 64px;
+  padding-inline: clamp(20px, 3.5vw, 48px);
+}
+
+main.sheet {
+  background: var(--bg-paper);
+  max-inline-size: 980px;
+  inline-size: 100%;
+  margin-inline: auto;
+  border: 1px solid var(--border-light);
+  border-radius: 8px;
+  padding-block: 42px 56px;
+  padding-inline: clamp(24px, 4vw, 54px);
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+  min-inline-size: 0;
+}
+
+.doc-header {
+  padding-block-end: 22px;
+  margin-block-end: 28px;
+  border-block-end: 2px solid var(--text-primary);
+}
+
+.doc-kicker {
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--accent-slate);
+  margin-block-end: 6px;
+}
+
+.doc-header h1 {
+  margin: 0 0 10px 0;
+  font-size: 1.78rem;
+  line-height: 1.25;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.doc-subtitle {
+  margin: 0;
+  font-size: 0.96rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+.doc-meta-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  margin-block-start: 14px;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.doc-meta-chip {
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-light);
+  border-radius: 4px;
+  padding-block: 3px;
+  padding-inline: 9px;
+}
+
+/* Headings */
+h2.chapter-title {
+  font-size: 1.36rem;
+  font-weight: 700;
+  line-height: 1.32;
+  color: var(--text-primary);
+  margin-block: 42px 14px;
+  padding-block-end: 8px;
+  border-block-end: 1.5px solid var(--border-strong);
+  scroll-margin-top: 24px;
+}
+
+section:first-of-type > h2.chapter-title {
+  margin-block-start: 16px;
+}
+
+h3.sec-title {
+  font-size: 1.12rem;
+  font-weight: 650;
+  line-height: 1.36;
+  color: var(--text-primary);
+  margin-block: 26px 10px;
+  scroll-margin-top: 24px;
+}
+
+p {
+  margin-block: 0 12px;
+}
+
+ul, ol {
+  margin-block: 0 14px;
+  padding-inline-start: 22px;
+}
+
+li {
+  margin-block-end: 6px;
+}
+
+/* Callout Boxes */
+.box {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  margin-block: 16px;
+  padding-block: 14px;
+  padding-inline: 18px;
+  border-radius: 5px;
+  border: 1px solid var(--border-light);
+  border-inline-start-width: 3.5px;
+}
+
+.box-method {
+  background: var(--accent-method-bg);
+  border-inline-start-color: var(--accent-method);
+}
+
+.box-key {
+  background: var(--accent-slate-bg);
+  border-inline-start-color: var(--accent-slate);
+}
+
+.box-trap {
+  background: var(--accent-trap-bg);
+  border-inline-start-color: var(--accent-trap);
+}
+
+.box-check {
+  background: var(--accent-check-bg);
+  border-inline-start-color: var(--accent-check);
+}
+
+.box-title {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-block-end: 8px;
+  line-height: 1.45;
+}
+
+/* Figures & SVGs */
+figure.diagram {
+  margin-block: 16px;
+  margin-inline: 0;
+  padding: 14px 16px 10px;
+  background: #FCFCFD;
+  border: 1px solid var(--border-light);
+  border-radius: 5px;
+  text-align: center;
+}
+
+figure.diagram svg {
+  display: block;
+  margin-inline: auto;
+  max-inline-size: 100%;
+  block-size: auto;
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+figure.diagram figcaption {
+  margin-block-start: 8px;
+  font-size: 0.83rem;
+  color: var(--text-secondary);
+  line-height: 1.45;
+}
+
+/* Accordion & Spoilers (<details> / <summary>) */
+details.panel {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  margin-block: 16px;
+  border: 1px solid var(--border-light);
+  border-radius: 5px;
+  background: var(--bg-paper);
+}
+
+details.panel > summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 0.65ch;
+  padding-block: 11px;
+  padding-inline: 16px;
+  cursor: pointer;
+  font-weight: 650;
+  font-size: 0.94rem;
+  color: var(--text-primary);
+  background: var(--bg-subtle);
+  border-radius: 5px;
+  user-select: none;
+}
+
+details.panel[open] > summary {
+  border-block-end: 1px solid var(--border-light);
+  border-end-start-radius: 0;
+  border-end-end-radius: 0;
+}
+
+details.panel > summary::-webkit-details-marker {
+  display: none;
+}
+
+details.panel > summary:hover {
+  background: var(--bg-hover);
+}
+
+details.panel > summary::before {
+  content: "";
+  inline-size: 1em;
+  block-size: 1em;
+  flex-shrink: 0;
+  background-color: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' d='M3.5 5.75L8 10.25L12.5 5.75'/%3E%3C/svg%3E") no-repeat center / contain;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' d='M3.5 5.75L8 10.25L12.5 5.75'/%3E%3C/svg%3E") no-repeat center / contain;
+  rotate: -90deg;
+}
+
+details.panel > summary:dir(rtl)::before {
+  rotate: 90deg;
+}
+
+details.panel[open] > summary::before {
+  rotate: 0deg;
+}
+
+.panel-body {
+  padding-block: 14px;
+  padding-inline: 18px;
+}
+
+details.panel:not(.answer-spoiler)::details-content {
+  interpolate-size: allow-keywords;
+  overflow: clip;
+  contain: layout;
+}
+
+details.panel:not(.answer-spoiler):not([open])::details-content {
+  block-size: 0;
+}
+
+details.answer-spoiler:not([open])::details-content {
+  display: none;
+}
+
+details.answer-spoiler[open]::details-content {
+  interpolate-size: allow-keywords;
+  overflow: clip;
+  contain: layout;
+  @starting-style {
+    block-size: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  details.panel > summary::before {
+    transition: rotate 0.2s ease;
+  }
+  details.panel::details-content {
+    transition: block-size 0.24s ease-in-out, content-visibility 0.24s allow-discrete, display 0.24s allow-discrete;
+  }
+}
+
+/* Formula Sheet Grid */
+.fs-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  gap: 14px;
+}
+
+.fs-card {
+  border: 1px solid var(--border-light);
+  border-radius: 5px;
+  padding: 12px 14px;
+  background: #FCFCFD;
+}
+
+.fs-card-title {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--accent-slate);
+  margin-block-end: 8px;
+  padding-block-end: 5px;
+  border-block-end: 1px solid var(--border-light);
+}
+
+.fs-card p {
+  margin-block: 6px;
+  font-size: 0.88rem;
+}
+
+/* Problem Cards */
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-block: 16px 24px;
+  padding: 12px 14px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-light);
+  border-radius: 6px;
+}
+
+.filter-label {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin-inline-end: 4px;
+}
+
+section[hidden], .sim-group[hidden] {
+  display: none;
+}
+
+.sim-group {
+  margin-block: 26px 32px;
+  scroll-margin-top: 24px;
+}
+
+.sim-banner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding-block: 11px;
+  padding-inline: 16px;
+  margin-block-end: 14px;
+  background: var(--accent-slate-bg);
+  border: 1px solid var(--border-light);
+  border-inline-start: 3.5px solid var(--accent-slate);
+  border-radius: 5px;
+}
+
+.sim-banner-title {
+  margin: 0;
+  font-size: 1.04rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.sim-banner-meta {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--accent-slate);
+  background: var(--bg-paper);
+  border: 1px solid var(--border-light);
+  border-radius: 4px;
+  padding: 2px 9px;
+}
+
+article.problem-card {
+  border: 1px solid var(--border-light);
+  border-radius: 6px;
+  padding-block: 18px 16px;
+  padding-inline: 22px;
+  margin-block-end: 20px;
+  background: var(--bg-paper);
+  scroll-margin-top: 24px;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+article.problem-card.is-solved {
+  border-inline-start: 3.5px solid var(--accent-check);
+  background: #FCFEFD;
+}
+
+article.problem-card[hidden] {
+  display: none;
+}
+
+.prob-head {
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 14px;
+  padding-block-end: 10px;
+  margin-block-end: 12px;
+  border-block-end: 1px solid var(--border-light);
+}
+
+.prob-title-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+  flex: 1 1 auto;
+  min-inline-size: 0;
+}
+
+h3.prob-title {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.badge {
+  display: inline-block;
+  font-size: 0.76rem;
+  font-weight: 600;
+  padding-block: 2px;
+  padding-inline: 8px;
+  border-radius: 4px;
+  border: 1px solid transparent;
+}
+
+.badge-easy { background: var(--badge-easy-bg); color: var(--badge-easy-fg); border-color: #D7E4DB; }
+.badge-med  { background: var(--badge-med-bg);  color: var(--badge-med-fg);  border-color: #D6E0EB; }
+.badge-hard { background: var(--badge-hard-bg); color: var(--badge-hard-fg); border-color: #EAD8CE; }
+.badge-boss { background: var(--badge-boss-bg); color: var(--badge-boss-fg); border-color: #DFD8E8; }
+
+.badge-src {
+  background: var(--bg-subtle);
+  color: var(--text-muted);
+  border-color: var(--border-light);
+}
+
+.solve-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+  padding-block-start: 2px;
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  cursor: pointer;
+  user-select: none;
+}
+
+.solve-check input[type="checkbox"] {
+  inline-size: 16px;
+  block-size: 16px;
+  accent-color: var(--accent-check);
+  cursor: pointer;
+}
+
+.prob-parts {
+  list-style: none;
+  padding: 0;
+  margin: 10px 0 4px;
+}
+
+.prob-parts li {
+  margin-block-end: 8px;
+  padding-inline-start: 2px;
+}
+
+.part-lbl {
+  font-weight: 700;
+  color: var(--accent-slate);
+  margin-inline-end: 6px;
+}
+
+details.answer-spoiler {
+  margin-block: 12px 0;
+}
+
+details.answer-spoiler > summary {
+  font-size: 0.88rem;
+  padding-block: 8px;
+  padding-inline: 14px;
+  background: var(--accent-slate-bg);
+  color: var(--accent-slate);
+}
+
+.answer-body {
+  padding-block: 12px;
+  padding-inline: 16px;
+  font-size: 0.92rem;
+}
+
+.answer-body ul {
+  margin: 0;
+  padding-inline-start: 18px;
+}
+
+.answer-body li {
+  margin-block-end: 5px;
+}
+
+.doc-footer {
+  margin-block-start: 40px;
+  padding-block-start: 18px;
+  border-block-start: 1px solid var(--border-light);
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+/* SVG internal utility classes */
+.svg-line { stroke: #27272A; stroke-width: 1.6; fill: none; }
+.svg-thin { stroke: #71717A; stroke-width: 1.1; fill: none; }
+.svg-dash { stroke: #9CA3AF; stroke-width: 1.15; stroke-dasharray: 4 3.5; fill: none; }
+.svg-box  { fill: #F4F5F6; stroke: #27272A; stroke-width: 1.5; }
+.svg-vec  { stroke: #4A6580; stroke-width: 1.8; fill: none; }
+.svg-alert{ stroke: #9E5A4C; stroke-width: 1.8; fill: none; }
+.svg-curve{ stroke: #4A6580; stroke-width: 2; fill: none; }
+.svg-curve2{ stroke: #9E5A4C; stroke-width: 1.7; fill: none; }
+.svg-txt  { font-family: 'Inter', 'Heebo', sans-serif; font-size: 12px; fill: #18181B; }
+.svg-sub  { font-family: 'Inter', 'Heebo', sans-serif; font-size: 10.5px; fill: #52525B; }
+.svg-lbl-b{ font-family: 'Inter', 'Heebo', sans-serif; font-size: 12px; font-weight: 600; fill: #3E566E; }
+.svg-lbl-r{ font-family: 'Inter', 'Heebo', sans-serif; font-size: 12px; font-weight: 600; fill: #8D4E41; }
+
+/* Responsive (< 1080px) */
+@media (max-width: 1080px) {
+  .mobile-bar {
+    display: flex;
+  }
+  .layout-shell,
+  .layout-shell.is-sidebar-collapsed {
+    grid-template-columns: minmax(0, 1fr);
+    min-block-size: auto;
+  }
+  aside.toc,
+  .layout-shell.is-sidebar-collapsed aside.toc {
+    position: static;
+    block-size: auto;
+    max-block-size: none;
+    border-inline-end: none;
+    border-block-end: 1px solid var(--border-light);
+    display: none;
+  }
+  aside.toc.is-open,
+  .layout-shell.is-sidebar-collapsed aside.toc.is-open {
+    display: block;
+  }
+  #btn-sidebar-collapse,
+  .sidebar-open-btn {
+    display: none !important;
+  }
+  .workspace-canvas {
+    padding-block: 14px 36px;
+    padding-inline: 16px;
+  }
+  main.sheet {
+    padding-block: 28px 36px;
+    padding-inline: 24px;
+  }
+}
+
+@media (max-width: 680px) {
+  .workspace-canvas {
+    padding-block: 10px 28px;
+    padding-inline: 10px;
+  }
+  main.sheet {
+    padding-block: 22px 30px;
+    padding-inline: 16px;
+  }
+  .doc-header h1 {
+    font-size: 1.42rem;
+  }
+  .fs-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Apple-style 3s Minimalist Splash Screen ("67") */
+html.is-splash-active,
+html.is-splash-active body {
+  overflow: hidden;
+}
+
+.splash-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at 50% 45%, #FFFFFF 0%, #F5F5F7 65%, #ECECEF 100%);
+  direction: ltr;
+  user-select: none;
+  pointer-events: all;
+  opacity: 1;
+  transition: opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1), transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.splash-screen.is-leaving {
+  opacity: 0;
+  transform: scale(1.025);
+  pointer-events: none;
+}
+
+.splash-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.splash-numeral {
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', system-ui, sans-serif;
+  font-size: clamp(6.5rem, 26vw, 15.5rem);
+  font-weight: 700;
+  letter-spacing: -0.055em;
+  line-height: 0.9;
+  color: #1D1D1F;
+  font-variant-numeric: tabular-nums;
+  animation: splashReveal 2.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  will-change: transform, opacity, filter;
+}
+
+.splash-line {
+  inline-size: 64px;
+  block-size: 2px;
+  background: rgba(29, 29, 31, 0.12);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.splash-line-fill {
+  inline-size: 100%;
+  block-size: 100%;
+  background: #1D1D1F;
+  transform-origin: left center;
+  transform: scaleX(0);
+  animation: splashProgress 2.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes splashReveal {
+  0% {
+    opacity: 0;
+    transform: scale(0.9) translateY(10px);
+    filter: blur(12px);
+  }
+  34% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+    filter: blur(0);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1.02) translateY(0);
+    filter: blur(0);
+  }
+}
+
+@keyframes splashProgress {
+  0% {
+    transform: scaleX(0);
+  }
+  15% {
+    transform: scaleX(0.08);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .splash-numeral,
+  .splash-line-fill {
+    animation: none;
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+
+/* Print Stylesheet */
+@media print {
+  @page {
+    size: A4;
+    margin: 16mm;
+  }
+  body {
+    background: #FFFFFF;
+    font-size: 11pt;
+    line-height: 1.5;
+  }
+  .splash-screen, .mobile-bar, aside.toc, .filter-bar, .toc-actions, .solve-check, #btn-sidebar-collapse, #btn-sidebar-open {
+    display: none !important;
+  }
+  .layout-shell {
+    display: block;
+    max-inline-size: none;
+    padding: 0;
+  }
+  .workspace-canvas {
+    padding: 0;
+  }
+  main.sheet {
+    border: none;
+    box-shadow: none;
+    padding: 0;
+    max-inline-size: none;
+  }
+  .box, article.problem-card, figure.diagram {
+    break-inside: avoid;
+  }
+  h2.chapter-title, h3.sec-title {
+    break-after: avoid;
+  }
+}
+</style>
+<script defer>
+document.addEventListener('DOMContentLoaded', () => {
+  // 0. Apple-style 3s splash screen ("67")
+  const splash = document.getElementById('splash-screen');
+  if (splash) {
+    document.documentElement.classList.add('is-splash-active');
+    window.setTimeout(() => {
+      splash.classList.add('is-leaving');
+      document.documentElement.classList.remove('is-splash-active');
+    }, 2450);
+    window.setTimeout(() => {
+      splash.remove();
+    }, 3000);
+  }
+
+  // 1. Render KaTeX formulas
+  if (typeof renderMathInElement === 'function') {
+    renderMathInElement(document.body, {
+      delimiters: [
+        { left: '$$', right: '$$', display: true },
+        { left: '\\(', right: '\\)', display: false }
+      ],
+      throwOnError: false,
+      strict: false
+    });
+  }
+
+  // 2. Mobile TOC toggle + Desktop sidebar collapse/reopen
+  const layoutShell = document.getElementById('layout-shell');
+  const tocAside = document.getElementById('toc-aside');
+  const tocBtn = document.getElementById('btn-toc-toggle');
+  const sidebarCollapseBtn = document.getElementById('btn-sidebar-collapse');
+  const sidebarOpenBtn = document.getElementById('btn-sidebar-open');
+
+  if (tocAside && tocBtn) {
+    tocBtn.addEventListener('click', () => {
+      const isOpen = tocAside.classList.toggle('is-open');
+      tocBtn.setAttribute('aria-expanded', String(isOpen));
+    });
+    tocAside.querySelectorAll('a[href^="#"]').forEach((link) => {
+      link.addEventListener('click', () => {
+        if (window.matchMedia('(max-width: 1080px)').matches) {
+          tocAside.classList.remove('is-open');
+          tocBtn.setAttribute('aria-expanded', 'false');
+        }
+      });
+    });
+  }
+
+  if (layoutShell && sidebarCollapseBtn && sidebarOpenBtn) {
+    function setSidebarCollapsed(collapsed) {
+      layoutShell.classList.toggle('is-sidebar-collapsed', collapsed);
+      sidebarOpenBtn.hidden = !collapsed;
+      sidebarCollapseBtn.setAttribute('aria-expanded', String(!collapsed));
+      sidebarOpenBtn.setAttribute('aria-expanded', String(!collapsed));
+    }
+    sidebarCollapseBtn.addEventListener('click', () => setSidebarCollapsed(true));
+    sidebarOpenBtn.addEventListener('click', () => setSidebarCollapsed(false));
+  }
+
+  // 3. Print buttons
+  document.querySelectorAll('[data-action="print"]').forEach((btn) => {
+    btn.addEventListener('click', () => window.print());
+  });
+
+  // 4. Active section highlighting in sidebar
+  const tocLinks = Array.from(document.querySelectorAll('nav.toc-nav a[href^="#"]'));
+  const targetMap = new Map();
+  tocLinks.forEach((a) => {
+    const id = a.getAttribute('href').slice(1);
+    const el = document.getElementById(id);
+    if (el) targetMap.set(el, a);
+  });
+
+  if (targetMap.size > 0 && 'IntersectionObserver' in window) {
+    const obs = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) {
+          tocLinks.forEach((l) => l.classList.remove('active'));
+          const active = targetMap.get(entry.target);
+          if (active) active.classList.add('active');
+        }
+      }
+    }, { rootMargin: '-12% 0px -75% 0px', threshold: 0 });
+    targetMap.forEach((_, el) => obs.observe(el));
+  }
+
+  // 5. Problem book: solved state persistence, filter & expand/collapse answers
+  const STORAGE_KEY = document.body.dataset.storageKey || '';
+  const checkboxes = Array.from(document.querySelectorAll('.js-solve-cb'));
+  const progressCountEl = document.getElementById('progress-count');
+  const progressFillEl = document.getElementById('progress-fill');
+
+  function loadSolvedMap() {
+    if (!STORAGE_KEY) return {};
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      return raw ? JSON.parse(raw) : {};
+    } catch {
+      return {};
+    }
+  }
+
+  function saveSolvedMap(map) {
+    if (!STORAGE_KEY) return;
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(map));
+    } catch {
+      // Ignore storage quota errors
+    }
+  }
+
+  function updateProgressUI() {
+    if (!checkboxes.length) return;
+    const total = checkboxes.length;
+    const done = checkboxes.filter((cb) => cb.checked).length;
+    if (progressCountEl) progressCountEl.textContent = done + ' / ' + total;
+    if (progressFillEl) progressFillEl.style.inlineSize = Math.round((done / total) * 100) + '%';
+  }
+
+  if (checkboxes.length) {
+    const saved = loadSolvedMap();
+    checkboxes.forEach((cb) => {
+      const pid = cb.dataset.pid;
+      if (pid && saved[pid]) cb.checked = true;
+      const card = cb.closest('article.problem-card');
+      if (card) card.classList.toggle('is-solved', cb.checked);
+
+      cb.addEventListener('change', () => {
+        const current = loadSolvedMap();
+        if (pid) current[pid] = cb.checked;
+        saveSolvedMap(current);
+        if (card) card.classList.toggle('is-solved', cb.checked);
+        updateProgressUI();
+      });
+    });
+    updateProgressUI();
+  }
+
+  const resetBtn = document.getElementById('btn-reset-progress');
+  if (resetBtn) {
+    resetBtn.addEventListener('click', () => {
+      checkboxes.forEach((cb) => {
+        cb.checked = false;
+        const card = cb.closest('article.problem-card');
+        if (card) card.classList.remove('is-solved');
+      });
+      saveSolvedMap({});
+      updateProgressUI();
+    });
+  }
+
+  // Difficulty + status filter buttons
+  const filterBtns = Array.from(document.querySelectorAll('[data-filter]'));
+  const cards = Array.from(document.querySelectorAll('article.problem-card'));
+  if (filterBtns.length && cards.length) {
+    filterBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const mode = btn.dataset.filter;
+        filterBtns.forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle('is-active', active);
+          b.setAttribute('aria-pressed', String(active));
+        });
+        cards.forEach((card) => {
+          const diff = card.dataset.diff || '';
+          const solved = card.classList.contains('is-solved');
+          let show = true;
+          if (mode === 'unsolved') show = !solved;
+          else if (mode === 'solved') show = solved;
+          else if (mode !== 'all') show = diff === mode;
+          card.hidden = !show;
+        });
+        document.querySelectorAll('.sim-group').forEach((grp) => {
+          const grpCards = Array.from(grp.querySelectorAll('article.problem-card'));
+          grp.hidden = grpCards.length > 0 && !grpCards.some((c) => !c.hidden);
+        });
+        document.querySelectorAll('main.sheet > section').forEach((sec) => {
+          const secCards = Array.from(sec.querySelectorAll('article.problem-card'));
+          if (secCards.length > 0) {
+            sec.hidden = !secCards.some((c) => !c.hidden);
+          }
+        });
+      });
+    });
+  }
+
+  // Toggle all answer spoilers
+  const toggleAnsBtn = document.getElementById('btn-toggle-answers');
+  const answerSpoilers = Array.from(document.querySelectorAll('details.answer-spoiler'));
+  if (toggleAnsBtn && answerSpoilers.length) {
+    function syncToggleAnswersBtn() {
+      const allOpen = answerSpoilers.every((d) => d.open);
+      toggleAnsBtn.setAttribute('aria-expanded', String(allOpen));
+      toggleAnsBtn.textContent = allOpen
+        ? (toggleAnsBtn.dataset.collapseLabel || 'הסתר את כל התשובות')
+        : (toggleAnsBtn.dataset.expandLabel || 'הצג את כל התשובות');
+    }
+
+    toggleAnsBtn.addEventListener('click', () => {
+      const shouldOpen = toggleAnsBtn.getAttribute('aria-expanded') !== 'true';
+      answerSpoilers.forEach((d) => { d.open = shouldOpen; });
+      syncToggleAnswersBtn();
+    });
+
+    document.addEventListener('toggle', (ev) => {
+      if (ev.target instanceof HTMLDetailsElement && ev.target.classList.contains('answer-spoiler')) {
+        syncToggleAnswersBtn();
+      }
+    }, { capture: true });
+  }
+});
+</script>
+</head>
+<body data-storage-key="huji_mech_tuchman_zadachnik_v1">
+<div id="splash-screen" class="splash-screen" dir="ltr" aria-hidden="true">
+  <div class="splash-inner">
+    <div class="splash-numeral">67</div>
+    <div class="splash-line"><div class="splash-line-fill"></div></div>
+  </div>
+</div>
+
+<svg aria-hidden="true" width="0" height="0" style="position:absolute;overflow:hidden">
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M0 1L9 5L0 9z" fill="#27272A"/>
+    </marker>
+    <marker id="ah-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M0 1L9 5L0 9z" fill="#4A6580"/>
+    </marker>
+    <marker id="ah-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M0 1L9 5L0 9z" fill="#9E5A4C"/>
+    </marker>
+    <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#71717A" stroke-width="1"/>
+    </pattern>
+  </defs>
+</svg>
+
+<div class="mobile-bar">
+  <button type="button" class="btn-ui" id="btn-toc-toggle" aria-expanded="false" aria-controls="toc-aside">תוכן עניינים</button>
+  <span class="mobile-bar-title">מאגר שאלות ותרגול במכניקה</span>
+  <button type="button" class="btn-ui" data-action="print">הדפסה / PDF</button>
+</div>
+
+<div class="layout-shell" id="layout-shell">
+  <aside class="toc" id="toc-aside" aria-label="תוכן עניינים">
+    <div class="toc-header">
+      <div class="toc-top-row">
+        <div class="toc-course">מכניקה · סיכומים 01–08</div>
+        <button type="button" class="btn-ui btn-icon" id="btn-sidebar-collapse" aria-expanded="true" aria-controls="toc-aside" title="הסתר תפריט" aria-label="הסתר תפריט"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="1.5" y="2.5" width="13" height="11" rx="2"/><line x1="6" y1="2.5" x2="6" y2="13.5"/></svg></button>
+      </div>
+      <h2 class="toc-title">תוכן עניינים</h2>
+      <div class="toc-progress">  <div class="toc-progress-row"><span>התקדמות פתרון</span><strong id="progress-count">0 / 0</strong></div>  <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>  <div class="toc-actions">    <button type="button" class="btn-ui" id="btn-reset-progress">איפוס</button>    <button type="button" class="btn-ui" id="btn-toggle-answers" aria-expanded="false" data-expand-label="הצג את כל התשובות" data-collapse-label="הסתר את כל התשובות">הצג את כל התשובות</button>  </div></div>
+      <div class="toc-actions">
+        <button type="button" class="btn-ui" data-action="print">הדפסה / PDF</button>
+      </div>
+    </div>
+    <nav class="toc-nav" aria-label="תוכן עניינים">
+      <ul>
+        <li><a href="#prep-guide">כללים ודף נוסחאות</a></li><li><a href="#formula-sheet-details" class="toc-sub">דף נוסחאות מרוכז</a></li><li><a href="#ch1-probs">פרק 1 · וקטורים <span class="ltr">(1–5)</span></a></li><li><a href="#ch2-probs">פרק 2 · קינמטיקה <span class="ltr">(6–10)</span></a></li><li><a href="#ch3-probs">פרק 3 · תנועה קרוב לכדה״א <span class="ltr">(11–15)</span></a></li><li><a href="#ch4-probs">פרק 4 · ניוטון וכוחות <span class="ltr">(16–20)</span></a></li><li><a href="#ch5-probs">פרק 5 · כוח החיכוך <span class="ltr">(21–25)</span></a></li><li><a href="#ch6-probs">פרק 6 · תנועה מעגלית <span class="ltr">(26–30)</span></a></li><li><a href="#ch7-probs">פרק 7 · עבודה ואנרגיה <span class="ltr">(31–35)</span></a></li><li><a href="#ch8-probs">פרק 8 · קפיץ, הספק ופוטנציאל <span class="ltr">(36–40)</span></a></li><li><a href="#ch9-boss">פרק 9 · שאלות רמת מבחן <span class="ltr">(41–46)</span></a></li><li><a href="#ch10-sim">פרק 10 · <span class="ltr">3</span> סימולציות מבחן <span class="ltr">(47–52)</span></a></li><li><a href="#sim-1" class="toc-sub">סימולציה 1 <span class="ltr">(47–48)</span></a></li><li><a href="#sim-2" class="toc-sub">סימולציה 2 <span class="ltr">(49–50)</span></a></li><li><a href="#sim-3" class="toc-sub">סימולציה 3 <span class="ltr">(51–52)</span></a></li>
+      </ul>
+    </nav>
+  </aside>
+
+  <div class="workspace-canvas">
+    <button type="button" class="btn-ui btn-icon sidebar-open-btn" id="btn-sidebar-open" hidden aria-expanded="false" aria-controls="toc-aside" title="פתח תוכן עניינים" aria-label="פתח תוכן עניינים"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="1.5" y="2.5" width="13" height="11" rx="2"/><line x1="6" y1="2.5" x2="6" y2="13.5"/></svg></button>
+    <main class="sheet">
+      <header class="doc-header">
+        <div class="doc-kicker">פיסיקה 1 · מכניקה (ע״פ סיכומי פרופ׳ יצחק טוכמן וד״ר ראובן פרל)</div>
+        <h1>מאגר שאלות ותרגול במכניקה</h1>
+        <p class="doc-subtitle">52 שאלות מדורגות מקל למתקדם (סיכומים <span class="ltr">01–08</span> וכוחות) + <span class="ltr">3</span> סימולציות מבחן מלאות. כולל תשובות סופיות מוסתרות בלבד.</p>
+        <div class="doc-meta-strip"><span class="doc-meta-chip">היקף: סיכומים <span class="ltr">01–08</span> וכוחות</span><span class="doc-meta-chip">ע״פ פרופ׳ יצחק טוכמן וד״ר ראובן פרל</span><span class="doc-meta-chip">52 שאלות · 10 תרשימים · 3 סימולציות</span></div>
+      </header>
+
+      
+<section id="prep-guide">
+  <h2 class="chapter-title">מדריך עבודה, כללי סימון ודף נוסחאות</h2>
+  <p>מאגר זה כולל <strong>52 שאלות רב-סעיפיות</strong> המסודרות בהתאמה מלאה לתשעת סיכומי ההרצאות בפיסיקה 1 / מכניקה (<span class="ltr">01–08</span> וסיכום כוחות, פרופ׳ יצחק טוכמן וד״ר ראובן פרל): מהבסיס הווקטורי והקינמטי, דרך חוקי ניוטון, חיכוך ותנועה מעגלית, ועד עבודה, אנרגיה מכנית, קפיצים, הספק ובור פוטנציאל לנרד-ג׳ונס. בסיום מופיעות <strong><span class="ltr">3</span> סימולציות מבחן מלאות</strong> (<span class="ltr">6</span> שאלות מבחן). פתרו כל שאלה במחברת <strong>ללא הצצה</strong> ורק בסיום בדקו את התשובה הסופית בתיבה המוסתרת.</p>
+  
+<div class="box box-trap">
+  <div class="box-title">כללי עבודה וסימון בחוברת (ע״פ סיכומי ההרצאות)</div>
+  <ul>
+    <li><strong>חובת יחידות תקניות:</strong> בכל תשובה מספרית סופית יש לציין יחידות מידה תקניות (<span class="ltr">MKS</span>: <span class="ltr">m, s, kg, N, J, W, rad/s, Hz</span>), או המרות מפורשות לקמ״ש, כ״ס (<span class="ltr">hp</span>), <span class="ltr">kW·h</span> ו-<span class="ltr">dyne</span> לפי דרישת השאלה.</li>
+    <li><strong>הבחנה בין וקטור לסקלר:</strong> יש להקפיד על סימון וקטורי מלא (\(\vec r, \vec v, \vec a, \vec F\) או רכיבי \(\hat x, \hat y, \hat z\)) לעומת גדלים סקלריים (\(v, a, F\)).</li>
+    <li><strong>כבידה וחיכוך:</strong> אם לא נאמר אחרת, השתמשו ב-\(g = 10\,\mathrm{m/s^2}\) בקרבת פני כדור הארץ (או \(g = 9.8\,\mathrm{m/s^2}\) / קבוע הכבידה \(G = 6.67\times 10^{-11}\,\mathrm{m^3/(kg\cdot s^2)}\) כשמצוין מפורשות בגוף השאלה). חיכוך והתנגדות אוויר מוזנחים אלא אם צוינו במפורש.</li>
+    <li><strong>שיטת פתרון מומלצת:</strong> פתרו בצורה פרמטרית עד השורה האחרונה לפני הצבת מספרים, בדקו פתרון מלא במחברת ורק לאחר מכן פתחו את תיבת <strong>הצג תשובה סופית</strong>.</li>
+  </ul>
+</div>
+
+  
+<details class="panel" id="formula-sheet-details">
+  <summary><span>דף נוסחאות מרוכז · מבוסס אך ורק על סיכומי <span class="ltr">01–08</span> וכוחות</span></summary>
+  <div class="panel-body">
+    <p>להלן ריכוז ההגדרות, הנוסחאות והקבועים מתוך תשעת סיכומי הקורס (<span class="ltr">01–08</span> וסיכום כוחות). אין להשתמש במשוואות מנושאים שלא נכללו בסיכומים אלו.</p>
+    <div class="fs-grid">
+      <div class="fs-card">
+        <div class="fs-card-title">1. וקטורים ומכפלה סקלרית</div>
+        <p>\(\vec a = a_x\hat x + a_y\hat y + a_z\hat z,\qquad |\vec a| = \sqrt{a_x^2 + a_y^2 + a_z^2}\)</p>
+        <p>\(\hat a = \frac{\vec a}{a},\qquad a_x = r\cos\theta,\quad a_y = r\sin\theta,\quad \tan\theta = \frac{a_y}{a_x}\)</p>
+        <p>\(\Delta\vec r = \vec b - \vec a\)</p>
+        <p>\(\vec a \cdot \vec b = ab\cos\alpha = a_x b_x + a_y b_y + a_z b_z\)</p>
+      </div>
+
+      <div class="fs-card">
+        <div class="fs-card-title">2. קינמטיקה וזריקה קרוב לפני כדה״א</div>
+        <p>\(\vec v_{t_1,t_2} = \frac{\vec r(t_2)-\vec r(t_1)}{t_2-t_1},\qquad \vec v(t) = \frac{d\vec r}{dt},\qquad \vec a(t) = \frac{d\vec v}{dt} = \frac{d^2\vec r}{dt^2}\)</p>
+        <p>\(x(t) = x_0 + v_0 t + \frac{1}{2}at^2,\quad v(t) = v_0 + at,\quad v^2 = v_0^2 + 2a(x-x_0)\)</p>
+        <p>\(\vec a_g = -g\hat y,\qquad \vec v(t) = u\cos\alpha\,\hat x + (u\sin\alpha - gt)\hat y\)</p>
+        <p>\(\vec r(t) = u\cos\alpha\,t\,\hat x + \left(H + u\sin\alpha\,t - \frac{1}{2}gt^2\right)\hat y\)</p>
+        <p>\(y_{\max} = H + \frac{u^2\sin^2\alpha}{2g},\qquad R_{H=0} = \frac{u^2\sin(2\alpha)}{g},\quad 1\,\mathrm{m/s} = 3.6\,\mathrm{km/h}\)</p>
+      </div>
+
+      <div class="fs-card">
+        <div class="fs-card-title">3. חוקי ניוטון, כוחות וחיכוך</div>
+        <p>\(\sum\vec F = m\vec a,\qquad \vec F_{1,2} = -\vec F_{2,1},\qquad 1\,\mathrm{N} = 10^5\,\mathrm{dyne}\)</p>
+        <p>\(\vec F_g = G\frac{m_1 m_2}{r_{12}^2}\hat r_{12},\qquad g(H) = \frac{GM_E}{(R_E+H)^2},\quad G = 6.67\times 10^{-11}\,\frac{\mathrm{m^3}}{\mathrm{kg\cdot s^2}}\)</p>
+        <p>\(f_k = \mu_k N\quad (\text{נגד }\vec v),\qquad f_s \le \mu_s N\quad (\mu_s \ge \mu_k)\)</p>
+        <p>\(\text{מישור משופע חלק: } N = mg\cos\alpha,\quad a = g\sin\alpha\)</p>
+      </div>
+
+      <div class="fs-card">
+        <div class="fs-card-title">4. תנועה מעגלית קצובה</div>
+        <p>\(\theta_{\mathrm{rad}} = \frac{2\pi}{360^\circ}\theta^\circ,\qquad s = R\theta,\qquad \omega = \frac{d\theta}{dt}\)</p>
+        <p>\(v = R\omega,\qquad T = \frac{2\pi}{\omega},\qquad f = \frac{1}{T} = \frac{\omega}{2\pi}\)</p>
+        <p>\(a_c = \frac{v^2}{R} = \omega^2 R,\qquad F_c = m\frac{v^2}{R} = m\omega^2 R\quad (\text{פנימה למרכז})\)</p>
+      </div>
+
+      <div class="fs-card">
+        <div class="fs-card-title">5. עבודה, אנרגיה מכנית וקפיץ</div>
+        <p>\(W = \int_1^2 \vec F\cdot d\vec r,\qquad W_{\text{const}} = Fd\cos\alpha,\qquad W_{\text{tot}} = \Delta E_k\)</p>
+        <p>\(E_k = \frac{1}{2}mv^2,\qquad U_g = mgh,\qquad U_K(x) = \frac{1}{2}K(x - x_0)^2\)</p>
+        <p>\(\vec F_K = -K(x - x_0)\hat x,\qquad W_{\text{non-cons}} = \Delta(E_k + U_g + U_K)\)</p>
+      </div>
+
+      <div class="fs-card">
+        <div class="fs-card-title">6. הספק ובור פוטנציאל</div>
+        <p>\(P = \frac{\Delta W}{\Delta t} = \vec F\cdot\vec v,\qquad 1\,\mathrm{hp} = 746\,\mathrm{W},\qquad 1\,\mathrm{kW\cdot h} = 3.6\times 10^6\,\mathrm{J}\)</p>
+        <p>\(\vec F = -\frac{\partial U}{\partial x}\hat x - \frac{\partial U}{\partial y}\hat y - \frac{\partial U}{\partial z}\hat z\quad \xrightarrow{\text{1D}}\quad F(x) = -\frac{dU}{dx}\)</p>
+        <p>\(\text{פוטנציאל לנרד-ג׳ונס: } U(x) = \frac{a}{x^{12}} - \frac{b}{x^6}\)</p>
+      </div>
+    </div>
+  </div>
+</details>
+
+  <search class="filter-bar" aria-label="סינון שאלות לפי רמת קושי וסטטוס">
+    <span class="filter-label">סינון שאלות:</span>
+    <button type="button" class="btn-ui is-active" data-filter="all" aria-pressed="true">הכל (52)</button>
+    <button type="button" class="btn-ui" data-filter="easy" aria-pressed="false">קל (15)</button>
+    <button type="button" class="btn-ui" data-filter="medium" aria-pressed="false">בינוני (17)</button>
+    <button type="button" class="btn-ui" data-filter="hard" aria-pressed="false">מתקדם (8)</button>
+    <button type="button" class="btn-ui" data-filter="boss" aria-pressed="false">רמת מבחן (6)</button>
+    <button type="button" class="btn-ui" data-filter="sim" aria-pressed="false">סימולציות (6)</button>
+    <button type="button" class="btn-ui" data-filter="unsolved" aria-pressed="false">טרם נפתר</button>
+    <button type="button" class="btn-ui" data-filter="solved" aria-pressed="false">נפתר</button>
+  </search>
+</section>
+
+<section id="ch1-probs">
+  <h2 class="chapter-title">פרק 1 · וקטורים וייצוגם <span class="ltr">(1–5)</span></h2>
+  
+<article class="problem-card" id="q1" data-diff="easy">
+  <div class="prob-head">
+    <div class="prob-title-wrap">
+      <h3 class="prob-title">שאלה 1 · חיבור, חיסור, וקטור יחידה והצגה פולרית</h3>
+      <span class="badge badge-easy">קל</span>
+      <span class="badge badge-src">סיכום 01 · ווקטורים</span>
+    </div>
+    <label class="solve-check">
+      <input type="checkbox" class="js-solve-cb" data-pid="q1">
+      <span>נפתר</span>
+    </label>
+  </div>
+  <div class="prob-body">
+    <p>נתונים שני וקטורי מיקום במישור: $$\vec a = (3\hat x + 4\hat y)\,\mathrm{m},\qquad \vec b = (-3\hat x + 4\hat y)\,\mathrm{m}$$ וכן וקטור שלישי \(\vec d\) הנתון בהצגה פולרית: אורכו \(d = 10\,\mathrm{m}\) וזוויתו ביחס לכיוון \(+\hat x\) היא \(\theta_d = 120^\circ\).</p>
+    
+    <ol class="prob-parts">
+      <li><span class="part-lbl">א.</span> חשבו את הגדלים \(|\vec a|\) ו-\(|\vec b|\), ומצאו את וקטור היחידה \(\hat a\) בכיוון \(\vec a\).</li><li><span class="part-lbl">ב.</span> מצאו את וקטור הסכום \(\vec s = \vec a + \vec b\) ואת וקטור ההפרש \(\vec w = \vec a - \vec b\), ואת גדליהם.</li><li><span class="part-lbl">ג.</span> עברו להצגה קרטזית עבור הווקטור \(\vec d\) (רשמו באמצעות \(\hat x, \hat y\)).</li><li><span class="part-lbl">ד.</span> מצאו את הווקטור \(\vec c = 2\vec a - \vec b + \vec d\) ואת גודלו \(|\vec c|\) (בדיוק סמלי או עד שתי ספרות אחרי הנקודה).</li>
+    </ol>
+    <details class="panel answer-spoiler">
+      <summary><span>הצג תשובה סופית</span></summary>
+      <div class="answer-body">
+        <ul><li><span class="part-lbl">א.</span> \(|\vec a| = 5\,\mathrm{m},\quad |\vec b| = 5\,\mathrm{m},\quad \hat a = 0.6\hat x + 0.8\hat y\)</li><li><span class="part-lbl">ב.</span> \(\vec s = 8\hat y\,\mathrm{m}\; (|\vec s|=8\,\mathrm{m}),\qquad \vec w = 6\hat x\,\mathrm{m}\; (|\vec w|=6\,\mathrm{m})\)</li><li><span class="part-lbl">ג.</span> \(\vec d = (-5\hat x + 5\sqrt{3}\,\hat y)\,\mathrm{m}\)</li><li><span class="part-lbl">ד.</span> \(\vec c = \bigl(4\hat x + (4 + 5\sqrt{3})\hat y\bigr)\,\mathrm{m},\quad |\vec c| = \sqrt{107 + 40\sqrt{3}}\,\mathrm{m} \approx 13.28\,\mathrm{m}\)</li></ul>
+      </div>
+    </details>
+  </div>
+</article>
+
+<article class="problem-card" id="q2" data-diff="easy">
+  <div class="prob-head">
+    <div class="prob-title-wrap">
+      <h3 class="prob-title">שאלה 2 · רביע בזווית הפולרית ווקטור העתק בין נקודות</h3>
+      <span class="badge badge-easy">קל</span>
+      <span class="badge badge-src">סיכום 01 · ווקטורים</span>
+    </div>
+    <label class="solve-check">
+      <input type="checkbox" class="js-solve-cb" data-pid="q2">
+      <span>נפתר</span>
+    </label>
+  </div>
+  <div class="prob-body">
+    <p>נתון וקטור \(\vec p = (-4\sqrt{3}\,\hat x - 4\hat y)\,\mathrm{m}\), וכן שתי נקודות במישור: \(A(2, 5)\,\mathrm{m}\) ו-\(B(-4, -3)\,\mathrm{m}\).</p>
+    
+    <ol class="prob-parts">
+      <li><span class="part-lbl">א.</span> חשבו את גודלו של \(\vec p\) ואת הזווית \(\theta \in [0^\circ, 360^\circ)\) שהוא יוצר עם כיוון \(+\hat x\).</li><li><span class="part-lbl">ב.</span> רשמו את וקטורי המקום \(\vec r_A\) ו-\(\vec r_B\) של הנקודות \(A\) ו-\(B\) מהראשית.</li><li><span class="part-lbl">ג.</span> מצאו את וקטור ההעתק \(\Delta\vec r_{A\to B}\) מן הנקודה \(A\) אל הנקודה \(B\), את המרחק הקצר ביותר ביניהן, ואת זווית כיוונו ביחס ל-\(+\hat x\).</li>
+    </ol>
+    <details class="panel answer-spoiler">
+      <summary><span>הצג תשובה סופית</span></summary>
+      <div class="answer-body">
+        <ul><li><span class="part-lbl">א.</span> \(|\vec p| = 8\,\mathrm{m},\qquad \theta = 210^\circ\) (רביע שלישי!)</li><li><span class="part-lbl">ב.</span> \(\vec r_A = (2\hat x + 5\hat y)\,\mathrm{m},\qquad \vec r_B = (-4\hat x - 3\hat y)\,\mathrm{m}\)</li><li><span class="part-lbl">ג.</span> \(\Delta\vec r_{A\to B} = (-6\hat x - 8\hat y)\,\mathrm{m},\quad |\Delta\vec r_{A\to B}| = 10\,\mathrm{m},\quad \theta \approx 233.13^\circ\)</li></ul>
+      </div>
+    </details>
+  </div>
+</article>
+
+<article class="problem-card" id="q3" data-diff="medium">
+  <div class="prob-head">
+    <div class="prob-title-wrap">
+      <h3 class="prob-title">שאלה 3 · וקטורים במרחב התלת-ממדי ונרמול כוחות</h3>
+      <span class="badge badge-med">בינוני</span>
+      <span class="badge badge-src">סיכום 01 · ווקטורים</span>
+    </div>
+    <label class="solve-check">
+      <input type="checkbox" class="js-solve-cb" data-pid="q3">
+      <span>נפתר</span>
+    </label>
+  </div>
+  <div class="prob-body">
+    <p>על גוף נקודתי פועלים שני כוחות במרחב התלת-ממדי: $$\vec F_1 = (2\hat x - 6\hat y + 3\hat z)\,\mathrm{N},\qquad \vec F_2 = (4\hat x + 6\hat y + 9\hat z)\,\mathrm{N}$$</p>
+    
+    <ol class="prob-parts">
+      <li><span class="part-lbl">א.</span> חשבו את גודל הכוח \(\vec F_1\) ומצאו את וקטור היחידה \(\hat F_1\) בכיוונו.</li><li><span class="part-lbl">ב.</span> בנו וקטור כוח חדש \(\vec F_{\text{opp}}\) שגודלו \(21\,\mathrm{N}\) וכיוונו <u>הפוך</u> לכיוון \(\vec F_1\).</li><li><span class="part-lbl">ג.</span> חשבו את הכוח השקול \(\vec F_{\text{tot}} = \vec F_1 + \vec F_2\) ואת גודלו.</li><li><span class="part-lbl">ד.</span> איזה כוח שלישי \(\vec F_3\) יש להוסיף כדי ששקול הכוחות הכולל יהיה אפס?</li>
+    </ol>
+    <details class="panel answer-spoiler">
+      <summary><span>הצג תשובה סופית</span></summary>
+      <div class="answer-body">
+        <ul><li><span class="part-lbl">א.</span> \(|\vec F_1| = 7\,\mathrm{N},\qquad \hat F_1 = \frac{2}{7}\hat x - \frac{6}{7}\hat y + \frac{3}{7}\hat z\)</li><li><span class="part-lbl">ב.</span> \(\vec F_{\text{opp}} = (-6\hat x + 18\hat y - 9\hat z)\,\mathrm{N}\)</li><li><span class="part-lbl">ג.</span> \(\vec F_{\text{tot}} = (6\hat x + 12\hat z)\,\mathrm{N},\qquad |\vec F_{\text{tot}}| = 6\sqrt{5}\,\mathrm{N} \approx 13.42\,\mathrm{N}\)</li><li><span class="part-lbl">ד.</span> \(\vec F_3 = (-6\hat x - 12\hat z)\,\mathrm{N}\)</li></ul>
+      </div>
+    </details>
+  </div>
+</article>
+
+<article class="problem-card" id="q4" data-diff="medium">
+  <div class="prob-head">
+    <div class="prob-title-wrap">
+      <h3 class="prob-title">שאלה 4 · מסלול רחפן בשלושה קטעים וחזרה לנקודת המוצא</h3>
+      <span class="badge badge-med">בינוני</span>
+      <span class="badge badge-src">סיכום 01 · ווקטורים</span>
+    </div>
+    <label class="solve-check">
+      <input type="checkbox" class="js-solve-cb" data-pid="q4">
+      <span>נפתר</span>
+    </label>
+  </div>
+  <div class="prob-body">
+    <p>רחפן ממריא מראשית הצירים במישור האופקי ומבצע שלושה מקטעי טיסה רצופים: מקטע 1 באורך \(8\,\mathrm{m}\) בזווית \(60^\circ\) מעל ציר \(+\hat x\); מקטע 2 באורך \(4\,\mathrm{m}\) בכיוון \(-\hat x\) (\(\theta = 180^\circ\)); ומקטע 3 באורך \(8\,\mathrm{m}\) בכיוון \(+\hat x\) (\(\theta = 0^\circ\)).</p>
+    <figure class="diagram"><svg viewBox="0 0 335 180" width="350" role="img" aria-label="תרשים רכיבי וקטור והצגה פולרית">
+    <line class="svg-thin" x1="30" y1="145" x2="290" y2="145" marker-end="url(#ah)"/>
+    <line class="svg-thin" x1="58" y1="168" x2="58" y2="18" marker-end="url(#ah)"/>
+    <text class="svg-txt" x="295" y="149">x̂</text>
+    <text class="svg-txt" x="62" y="22">ŷ</text>
+    <line class="svg-dash" x1="204" y1="54" x2="204" y2="145"/>
+    <line class="svg-dash" x1="58" y1="54" x2="204" y2="54"/>
+    <line class="svg-vec" x1="58" y1="145" x2="202" y2="55" marker-end="url(#ah-blue)"/>
+    <line class="svg-alert" x1="58" y1="145" x2="202" y2="145" marker-end="url(#ah-red)"/>
+    <line class="svg-alert" x1="58" y1="145" x2="58" y2="56" marker-end="url(#ah-red)"/>
+    <path class="svg-thin" d="M 102 145 A 44 44 0 0 0 95 122"/>
+    <text class="svg-sub" x="108" y="135">θ</text>
+    <text class="svg-lbl-b" x="122" y="92">a = |a|</text>
+    <text class="svg-lbl-r" x="128" y="162">a_x = a cosθ</text>
+    <text class="svg-lbl-r" x="12" y="102">a_y</text>
+    <text class="svg-sub" x="225" y="88">a_y = a sinθ</text>
+    <text class="svg-sub" x="225" y="106">tanθ = a_y / a_x</text>
+    </svg><figcaption>פירוק וקטור דו-ממדי לרכיבים קרטזיים \(a_x, a_y\) והצגתו בהצגה פולרית \((a, \theta)\).</figcaption></figure>
+    <ol class="prob-parts">
+      <li><span class="part-lbl">א.</span> רשמו את שלושת וקטורי ההעתק \(\Delta\vec r_1, \Delta\vec r_2, \Delta\vec r_3\) בהצגה קרטזית.</li><li><span class="part-lbl">ב.</span> מצאו את וקטור המיקום הסופי \(\vec R\) של הרחפן בסוף המקטע השלישי.</li><li><span class="part-lbl">ג.</span> מהו המרחק האווירי הישר של הרחפן מנקודת המוצא, ומהי הזווית של \(\vec R\) ביחס לציר \(+\hat x\)?</li><li><span class="part-lbl">ד.</span> איזה וקטור העתק \(\Delta\vec r_{\text{back}}\) (בגודל ובכיוון) יחזיר את הרחפן ישירות לראשית?</li>
+    </ol>
+    <details class="panel answer-spoiler">
+      <summary><span>הצג תשובה סופית</span></summary>
+      <div class="answer-body">
+        <ul><li><span class="part-lbl">א.</span> \(\Delta\vec r_1 = (4\hat x + 4\sqrt{3}\,\hat y)\,\mathrm{m},\quad \Delta\vec r_2 = -4\hat x\,\mathrm{m},\quad \Delta\vec r_3 = +8\hat x\,\mathrm{m}\)</li><li><span class="part-lbl">ב.</span> \(\vec R = (8\hat x + 4\sqrt{3}\,\hat y)\,\mathrm{m}\)</li><li><span class="part-lbl">ג.</span> \(|\vec R| = 4\sqrt{7}\,\mathrm{m} \approx 10.58\,\mathrm{m},\qquad \theta = \arctan\!\left(\frac{\sqrt{3}}{2}\right) \approx 40.89^\circ\)</li><li><span class="part-lbl">ד.</span> \(\Delta\vec r_{\text{back}} = (-8\hat x - 4\sqrt{3}\,\hat y)\,\mathrm{m}\) (גודל \(4\sqrt{7}\,\mathrm{m}\) בזווית \(\approx 220.89^\circ\))</li></ul>
+      </div>
+    </details>
+  </div>
+</article>
+
+<article class="problem-card" id="q5" data-diff="hard">
+  <div class="prob-head">
+    <div class="prob-title-wrap">
+      <h3 class="prob-title">שאלה 5 · אילוץ רביע וכיוון בחיבור וקטורים</h3>
+      <span class="badge badge-hard">מתקדם</span>
+      <span class="badge badge-src">סיכום 01 · ווקטורים</span>
+    </div>
+    <label class="solve-check">
+      <input type="checkbox" class="js-solve-cb" data-pid="q5">
+      <span>נפתר</span>
+    </label>
+  </div>
+  <div class="prob-body">
+    <p>נתון הווקטור \(\vec A = (6\hat x - 2\hat y)\,\mathrm{m}\). וקטור שני \(\vec B\) נמצא ברביע השני של המישור (\(B_x &lt; 0,\; B_y &gt; 0\)), אורכו \(|\vec B| = 10\,\mathrm{m}\), וידוע כי וקטור הסכום \(\vec S = \vec A + \vec B\) מכוון כולו לאורך ציר \(+\hat y\) (כלומר \(S_x = 0\)).</p>
+    
+    <ol class="prob-parts">
+      <li><span class="part-lbl">א.</span> מצאו את הרכיבים הקרטזיים של \(\vec B\) ואת הזווית \(\theta_B \in (90^\circ, 180^\circ)\) שהוא יוצר עם כיוון \(+\hat x\).</li><li><span class="part-lbl">ב.</span> מצאו את וקטור הסכום \(\vec S = \vec A + \vec B\) ואת אורכו.</li><li><span class="part-lbl">ג.</span> הוסיפו וקטור שלישי \(\vec C\) כך שיתקיים \(\vec A + \vec B + \vec C = (3\hat x + 10\hat y)\,\mathrm{m}\). מצאו את \(\vec C\) ואת גודלו \(|\vec C|\).</li><li><span class="part-lbl">ד.</span> עבור הווקטור התלת-ממדי \(\vec D(\lambda) = (6\hat x - 2\hat y + \lambda\hat z)\,\mathrm{m}\), אילו ערכים של הסקלר \(\lambda\) מקיימים \(|\vec D(\lambda)| = 11\,\mathrm{m}\)?</li>
+    </ol>
+    <details class="panel answer-spoiler">
+      <summary><span>הצג תשובה סופית</span></summary>
+      <div class="answer-body">
+        <ul><li><span class="part-lbl">א.</span> \(\vec B = (-6\hat x + 8\hat y)\,\mathrm{m},\qquad \theta_B = 180^\circ - \arctan\!\left(\frac{4}{3}\right) \approx 126.87^\circ\)</li><li><span class="part-lbl">ב.</span> \(\vec S = 6\hat y\,\mathrm{m},\qquad |\vec S| = 6\,\mathrm{m}\)</li><li><span class="part-lbl">ג.</span> \(\vec C = (3\hat x + 4\hat y)\,\mathrm{m},\qquad |\vec C| = 5\,\mathrm{m}\)</li><li><span class="part-lbl">ד.</span> \(\lambda = \pm 9\,\mathrm{m}\)</li></ul>
+      </div>
+    </details>
+  </div>
+</article>
+
+</section>
+<section id="ch2-probs">
+  <h2 class="chapter-title">פרק 2 · קינמטיקה בקו ישר ובמרחב <span class="ltr">(6–10)</span></h2>
+  
+<article class="problem-card" id="q6" data-diff="easy">
+  <div class="prob-head">
+    <div class="prob-title-wrap">
+      <h3 class="prob-title">שאלה 6 · חקירת תנועה פולינומית בקו ישר: דרך מול העתק</h3>
+      <span class="badge badge-easy">קל</span>
+      <span class="badge badge-src">סיכום 02 · קינמטיקה</span>
+    </div>
+    <label class="solve-check">
+      <input type="checkbox" class="js-solve-cb" data-pid="q6">
+      <span>נפתר</span>
+    </label>
+  </div>
+  <div class="prob-body">
+    <p>מיקומו של חלקיק הנע לאורך ציר \(x\) ניתן כפונקציה של הזמן (בשניות) ע״י: $$\vec x(t) = (t^3 - 6t^2 + 9t + 4)\hat x\,\mathrm{m}$$</p>
+    
+    <ol class="prob-parts">
+      <li><span class="part-lbl">א.</span> חשבו את וקטור המהירות הממוצעת של החלקיק בפרק הזמן שבין \(t_1 = 0\,\mathrm{s}\) ל-\(t_2 = 4\,\mathrm{s}\).</li><li><span class="part-lbl">ב.</span> מצאו את וקטור המהירות הרגעית \(\vec v(t)\) ואת וקטור התאוצה הרגעית \(\vec a(t)\).</li><li><span class="part-lbl">ג.</span> באילו זמנים המהירות הרגעית מתאפסת, ובאיזה זמן המהירות מינימלית (של ערך הרכיב \(v_x\))?</li><li><span class="part-lbl">ד.</span> חשבו את <u>סך המרחק</u> (הדרך הכוללת) שעבר החלקיק בקטע הזמן \(t \in [0, 4\,\mathrm{s}]\), והשוו לגודל ההעתק.</li>
+    </ol>
+    <details class="panel answer-spoiler">
+      <summary><span>הצג תשובה סופית</span></summary>
+      <div class="answer-body">
+        <ul><li><span class="part-lbl">א.</span> \(\vec v_{0,4} = +1\hat x\,\mathrm{m/s}\)</li><li><span class="part-lbl">ב.</span> \(\vec v(t) = (3t^2 - 12t + 9)\hat x\,\mathrm{m/s},\qquad \vec a(t) = (6t - 12)\hat x\,\mathrm{m/s^2}\)</li><li><span class="part-lbl">ג.</span> \(\vec v = \vec 0\) ב-\(t = 1\,\mathrm{s}\) ו-\(t = 3\,\mathrm{s}\); \(v_x\) מינימלי ב-\(t = 2\,\mathrm{s}\) (שם \(\vec v(2\,\mathrm{s}) = -3\hat x\,\mathrm{m/s}\))</li><li><span class="part-lbl">ד.</span> סך הדרך: \(12\,\mathrm{m}\); גודל ההעתק: \(|\Delta\vec x| = 4\,\mathrm{m}\)</li></ul>
+      </div>
+    </details>
+  </div>
+</article>
+
+<article class="problem-card" id="q7" data-diff="easy">
+  <div class="prob-head">
+    <div class="prob-title-wrap">
+      <h3 class="prob-title">שאלה 7 · תאוצה קבועה, המרת קמ״ש ומרחק בלימה</h3>
+      <span class="badge badge-easy">קל</span>
+      <span class="badge badge-src">סיכום 02 · קינמטיקה</span>
+    </div>
+    <label class="solve-check">
+      <input type="checkbox" class="js-solve-cb" data-pid="q7">
+      <span>נפתר</span>
+    </label>
+  </div>
+  <div class="prob-body">
+    <p>רכבת חשמלית מאיצה ממנוחה בתאוצה קבועה ומגיעה למהירות של \(108\,\mathrm{km/h}\) תוך \(15\,\mathrm{s}\).</p>
+    
+    <ol class="prob-parts">
+      <li><span class="part-lbl">א.</span> המירו את המהירות המרבית ל-\(\mathrm{m/s}\), ומצאו את תאוצת הרכבת ואת המרחק שעברה בהאצה זו.</li><li><span class="part-lbl">ב.</span> ברגע מסוים מזהה הנהג תקלה במסילה ובולם בתאוטה קבועה שגודלה \(5\,\mathrm{m/s^2}\) ממהירות של \(108\,\mathrm{km/h}\) עד עצירה מוחלטת. מהו מרחק הבלימה וכמה זמן אורכת הבלימה?</li><li><span class="part-lbl">ג.</span> אם הרכבת הייתה נוסעת במהירות כפולה (\(216\,\mathrm{km/h}\)) ונבלמת באותה תאוטה קבועה \(5\,\mathrm{m/s^2}\), מה היה מרחק הבלימה שלה?</li>
+    </ol>
+    <details class="panel answer-spoiler">
+      <summary><span>הצג תשובה סופית</span></summary>
+      <div class="answer-body">
+        <ul><li><span class="part-lbl">א.</span> \(v = 30\,\mathrm{m/s},\quad a = 2\,\mathrm{m/s^2},\quad \Delta x = 225\,\mathrm{m}\)</li><li><span class="part-lbl">ב.</span> \(d_{\text{stop}} = 90\,\mathrm{m},\quad t_{\text{brake}} = 6\,\mathrm{s}\)</li><li><span class="part-lbl">ג.</span> \(d'_{\text{stop}} = 360\,\mathrm{m}\) (פי 4 — ריבועי במהירות!)</li></ul>
+      </div>
+    </details>
+  </div>
+</article>
+
+<article class="problem-card" id="q8" data-diff="medium">
+  <div class="prob-head">
+    <div class="prob-title-wrap">
+      <h3 class="prob-title">שאלה 8 · אינטגרציה מתאוצה משתנה בזמן בדו-ממד</h3>
+      <span class="badge badge-med">בינוני</span>
+      <span class="badge badge-src">סיכום 02 · קינמטיקה</span>
+    </div>
+    <label class="solve-check">
+      <input type="checkbox" class="js-solve-cb" data-pid="q8">
+      <span>נפתר</span>
+    </label>
+  </div>
+  <div class="prob-body">
+    <p>חלקיק נע במישור \((x,y)\) בתאוצה משתנה בזמן: $$\vec a(t) = (6t\,\hat x - 4\hat y)\,\mathrm{m/s^2}$$ נתונים תנאי ההתחלה ב-\(t = 0\): \(\vec v(0) = (-3\hat x + 8\hat y)\,\mathrm{m/s}\) ו-\(\vec r(0) = 2\hat x\,\mathrm{m}\).</p>
+    
+    <ol class="prob-parts">
+      <li><span class="part-lbl">א.</span> מצאו באמצעות אינטגרציה את וקטור המהירות \(\vec v(t)\) ואת וקטור המקום \(\vec r(t)\).</li><li><span class="part-lbl">ב.</span> מתי רכיב המהירות בציר \(x\) מתאפס (\(v_x = 0\)), ומהם וקטור המיקום ווקטור המהירות של החלקיק ברגע זה?</li><li><span class="part-lbl">ג.</span> חשבו את וקטור המהירות הממוצעת של החלקיק בפרק הזמן שבין \(t = 0\) ל-\(t = 2\,\mathrm{s}\).</li>
+    </ol>
+    <details class="panel answer-spoiler">
+      <summary><span>הצג תשובה סופית</span></summary>
+      <div class="answer-body">
+        <ul><li><span class="part-lbl">א.</span> \(\vec v(t) = \bigl[(3t^2 - 3)\hat x + (8 - 4t)\hat y\bigr]\,\mathrm{m/s},\qquad \vec r(t) = \bigl[(t^3 - 3t + 2)\hat x + (8t - 2t^2)\hat y\bigr]\,\mathrm{m}\)</li><li><span class="part-lbl">ב.</span> \(t = 1\,\mathrm{s};\qquad \vec r(1\,\mathrm{s}) = 6\hat y\,\mathrm{m},\quad \vec v(1\,\mathrm{s}) = 4\hat y\,\mathrm{m/s}\)</li><li><span class="part-lbl">ג.</span> \(\vec v_{0,2} = (1\hat x + 4\hat y)\,\mathrm{m/s}\)</li></ul>
+      </div>
+    </details>
+  </div>
+</article>
+
+<article class="problem-card" id="q9" data-diff="medium">
+  <div class="prob-head">
+    <div class="prob-title-wrap">
+      <h3 class="prob-title">שאלה 9 · תנועה תלת-ממדית ומינימום גודל המהירות</h3>
+      <span class="badge badge-med">בינוני</span>
+      <span class="badge badge-src">סיכום 02 · קינמטיקה</span>
+    </div>
+    <label class="solve-check">
+      <input type="checkbox" class="js-solve-cb" data-pid="q9">
+      <span>נפתר</span>
+    </label>
+  </div>
+  <div class="prob-body">
+    <p>וקטור המקום של רחפן זעיר במרחב נתון ע״י: $$\vec r(t) = \bigl[(4t - t^2)\hat x + (3t - 2)\hat y + (t^2 - 2t)\hat z\bigr]\,\mathrm{m}$$</p>
+    
+    <ol class="prob-parts">
+      <li><span class="part-lbl">א.</span> מצאו את וקטור המהירות \(\vec v(t)\) ואת וקטור התאוצה \(\vec a(t)\).</li><li><span class="part-lbl">ב.</span> חשבו את וקטור ההעתק ואת התאוצה הממוצעת של הרחפן בין \(t = 1\,\mathrm{s}\) ל-\(t = 3\,\mathrm{s}\).</li><li><span class="part-lbl">ג.</span> באיזה רגע \(t_{\min}\) גודל המהירות (הספיד \(|\vec v(t)|\)) הוא המינימלי, ומהו ערכו של \(v_{\min}\)?</li>
+    </ol>
+    <details class="panel answer-spoiler">
+      <summary><span>הצג תשובה סופית</span></summary>
+      <div class="answer-body">
+        <ul><li><span class="part-lbl">א.</span> \(\vec v(t) = \bigl[(-2t + 4)\hat x + 3\hat y + (2t - 2)\hat z\bigr]\,\mathrm{m/s},\qquad \vec a(t) = (-2\hat x + 2\hat z)\,\mathrm{m/s^2}\)</li><li><span class="part-lbl">ב.</span> \(\Delta\vec r_{1\to 3} = (6\hat y + 4\hat z)\,\mathrm{m},\qquad \vec a_{1,3} = (-2\hat x + 2\hat z)\,\mathrm{m/s^2}\)</li><li><span class="part-lbl">ג.</span> \(t_{\min} = 1.5\,\mathrm{s},\qquad v_{\min} = \sqrt{11}\,\mathrm{m/s} \approx 3.317\,\mathrm{m/s}\)</li></ul>
+      </div>
+    </details>
+  </div>
+</article>
+
+<article class="problem-card" id="q10" data-diff="hard">
+  <div class="prob-head">
+    <div class="prob-title-wrap">
+      <h3 class="prob-title">שאלה 10 · מרדף עם זמן תגובה והגבלת מהירות מרבית</h3>
+      <span class="badge badge-hard">מתקדם</span>
+      <span class="badge badge-src">סיכום 02 · קינמטיקה</span>
+    </div>
+    <label class="solve-check">
+      <input type="checkbox" class="js-solve-cb" data-pid="q10">
+      <span>נפתר</span>
+    </label>
+  </div>
+  <div class="prob-body">
+    <p>מכונית חולפת על פני ניידת חונה ב-\(t = 0\) במהירות קבועה \(v_A = 108\,\mathrm{km/h}\). כעבור השהיה של \(2\,\mathrm{s}\) (בזמן \(t = 2\,\mathrm{s}\)) יוצאת הניידת ממנוחה במרדף בתאוצה קבועה \(a_P = 4\,\mathrm{m/s^2}\), עד שהיא מגיעה למהירותה המרבית \(v_{P,\max} = 144\,\mathrm{km/h}\), וממשיכה ממנה במהירות קבועה.</p>
+    
+    <ol class="prob-parts">
+      <li><span class="part-lbl">א.</span> באיזה זמן \(t_1\) מגיעה הניידת למהירותה המרבית, ומה המרחק שעברה עד לרגע זה?</li><li><span class="part-lbl">ב.</span> בדקו היכן נמצאת המכונית ברגע \(t_1\), והראו כי המרדף טרם הסתיים.</li><li><span class="part-lbl">ג.</span> באיזה רגע \(t_{\text{catch}}\) ובאיזה מרחק מנקודת המוצא משיגה הניידת את המכונית?</li><li><span class="part-lbl">ד.</span> מה היה המרחק המקסימלי \(\Delta x_{\max}\) בין המכונית לניידת במהלך המרדף, ומתי הוא התקבל?</li>
+    </ol>
+    <details class="panel answer-spoiler">
+      <summary><span>הצג תשובה סופית</span></summary>
+      <div class="answer-body">
+        <ul><li><span class="part-lbl">א.</span> \(t_1 = 12\,\mathrm{s},\qquad x_P(12\,\mathrm{s}) = 200\,\mathrm{m}\)</li><li><span class="part-lbl">ב.</span> \(x_A(12\,\mathrm{s}) = 360\,\mathrm{m} &gt; 200\,\mathrm{m}\) — הניידת עדיין בפיגור של \(160\,\mathrm{m}\).</li><li><span class="part-lbl">ג.</span> \(t_{\text{catch}} = 28\,\mathrm{s},\qquad x_{\text{catch}} = 840\,\mathrm{m}\)</li><li><span class="part-lbl">ד.</span> \(t = 9.5\,\mathrm{s}\; (\text{כש-}v_P = v_A = 30\,\mathrm{m/s}),\qquad \Delta x_{\max} = 172.5\,\mathrm{m}\)</li></ul>
+      </div>
+    </details>
+  </div>
+</article>
+
+</section>
+<section id="ch3-probs">
+  <h2 class="chapter-title">פרק 3 · תנועה קרוב לפני כדור הארץ וזריקה <span class="ltr">(11–15)</span></h2>
+  
+<article class="problem-card" id="q11" data-diff="easy">
+  <div class="prob-head">
+    <div class="prob-title-wrap">
+      <h3 class="prob-title">שאלה 11 · זריקה אנכית כלפי מעלה מגג בניין</h3>
+      <span class="badge badge-easy">קל</span>
+      <span class="badge badge-src">סיכום 03 · תנועה קרוב לכדה״א</span>
+    </div>
+    <label class="solve-check">
+      <input type="checkbox" class="js-solve-cb" data-pid="q11">
+      <span>נפתר</span>
+    </label>
+  </div>
+  <div class="prob-body">
+    <p>אבן נזרקת אנכית כלפי מעלה משפת גג בגובה \(H = 35\,\mathrm{m}\) מעל הקרקע, במהירות התחלתית \(v_0 = 30\,\mathrm{m/s}\) (\(g = 10\,\mathrm{m/s^2}\), כיוון \(+\hat y\) כלפי מעלה והקרקע ב-\(y=0\)).</p>
+    
+    <ol class="prob-parts">
+      <li><span class="part-lbl">א.</span> כמה זמן עובר מרגע הזריקה עד שהאבן מגיעה לשיא הגובה, ומהו שיא הגובה מעל הקרקע?</li><li><span class="part-lbl">ב.</span> כמה זמן מרגע הזריקה חולף עד שהאבן פוגעת בקרקע?</li><li><span class="part-lbl">ג.</span> מהו וקטור המהירות של האבן ברגע הפגיעה בקרקע?</li>
+    </ol>
+    <details class="panel answer-spoiler">
+      <summary><span>הצג תשובה סופית</span></summary>
+      <div class="answer-body">
+        <ul><li><span class="part-lbl">א.</span> \(t_{\text{peak}} = 3\,\mathrm{s},\qquad y_{\max} = 80\,\mathrm{m}\)</li><li><span class="part-lbl">ב.</span> \(t_{\text{hit}} = 7\,\mathrm{s}\) (השורש השלילי \(t=-1\,\mathrm{s}\) נפסל)</li><li><span class="part-lbl">ג.</span> \(\vec v(7\,\mathrm{s}) = -40\hat y\,\mathrm{m/s}\)</li></ul>
+      </div>
+    </details>
+  </div>
+</article>
+
+<article class="problem-card" id="q12" data-diff="easy">
+  <div class="prob-head">
+    <div class="prob-title-wrap">
+      <h3 class="prob-title">שאלה 12 · זריקה משופעת מפני הקרקע וזוויות סימטריות</h3>
+      <span class="badge badge-easy">קל</span>
+      <span class="badge badge-src">סיכום 03 · תנועה קרוב לכדה״א</span>
+    </div>
+    <label class="solve-check">
+      <input type="checkbox" class="js-solve-cb" data-pid="q12">
+      <span>נפתר</span>
+    </label>
+  </div>
+  <div class="prob-body">
+    <p>כדורגלן בועט בכדור מפני הקרקע (\(H = 0\)) במהירות \(u = 40\,\mathrm{m/s}\) ובזווית \(\alpha = 30^\circ\) מעל האופק (\(g = 10\,\mathrm{m/s^2}\)).</p>
+    
+    <ol class="prob-parts">
+      <li><span class="part-lbl">א.</span> מצאו את שיא הגובה אליו מגיע הכדור ואת זמן שהייתו באוויר.</li><li><span class="part-lbl">ב.</span> חשבו את הטווח האופקי \(R\) של הכדור.</li><li><span class="part-lbl">ג.</span> באיזו זווית אחרת \(\alpha' \neq 30^\circ\) (עבור אותה מהירות \(u = 40\,\mathrm{m/s}\)) יושג אותו טווח \(R\), ומהו הטווח המרבי האפשרי \(R_{\max}\)?</li>
+    </ol>
+    <details class="panel answer-spoiler">
+      <summary><span>הצג תשובה סופית</span></summary>
+      <div class="answer-body">
+        <ul><li><span class="part-lbl">א.</span> \(y_{\max} = 20\,\mathrm{m},\qquad T_{\text{air}} = 4\,\mathrm{s}\)</li><li><span class="part-lbl">ב.</span> \(R = 80\sqrt{3}\,\mathrm{m} \approx 138.56\,\mathrm{m}\)</li><li><span class="part-lbl">ג.</span> \(\alpha' = 60^\circ,\qquad R_{\max} = 160\,\mathrm{m}\) (בזווית \(45^\circ\))</li></ul>
+      </div>
+    </details>
+  </div>
+</article>
+
+<article class="problem-card" id="q13" data-diff="medium">
+  <div class="prob-head">
+    <div class="prob-title-wrap">
+      <h3 class="prob-title">שאלה 13 · זריקה משופעת מצוק גבוה</h3>
+      <span class="badge badge-med">בינוני</span>
+      <span class="badge badge-src">סיכום 03 · תנועה קרוב לכדה״א</span>
+    </div>
+    <label class="solve-check">
+      <input type="checkbox" class="js-solve-cb" data-pid="q13">
+      <span>נפתר</span>
+    </label>
+  </div>
+  <div class="prob-body">
+    <p>תותח מוצב בראש צוק בגובה \(H = 45\,\mathrm{m}\) מעל מישור אופקי, ויורה פגז במהירות \(u = 20\sqrt{2}\,\mathrm{m/s}\) ובזווית \(\alpha = 45^\circ\) מעל האופק (\(g = 10\,\mathrm{m/s^2}\)).</p>
+    <figure class="diagram"><svg viewBox="0 0 385 182" width="380" role="img" aria-label="תרשים זריקה משופעת מגובה H">
+    <line class="svg-thin" x1="20" y1="158" x2="365" y2="158" marker-end="url(#ah)"/>
+    <line class="svg-thin" x1="45" y1="170" x2="45" y2="18" marker-end="url(#ah)"/>
+    <text class="svg-txt" x="370" y="162">x</text>
+    <text class="svg-txt" x="32" y="22">y</text>
+    <rect x="24" y="106" width="21" height="52" fill="url(#hatch)" stroke="#27272A" stroke-width="1.2"/>
+    <line class="svg-dash" x1="45" y1="106" x2="120" y2="106"/>
+    <path class="svg-curve" d="M 45 106 Q 165 4 315 158"/>
+    <line class="svg-vec" x1="45" y1="106" x2="96" y2="62" marker-end="url(#ah-blue)"/>
+    <text class="svg-lbl-b" x="86" y="55">u</text>
+    <path class="svg-thin" d="M 80 106 A 35 35 0 0 0 72 83"/>
+    <text class="svg-sub" x="86" y="99">α</text>
+    <text class="svg-sub" x="12" y="135">H</text>
+    <circle cx="174" cy="54" r="3.2" fill="#9E5A4C"/>
+    <line class="svg-dash" x1="174" y1="54" x2="174" y2="158"/>
+    <text class="svg-lbl-r" x="174" y="45" text-anchor="middle">y_max (v_y = 0)</text>
+    <circle cx="315" cy="158" r="3.2" fill="#18181B"/>
+    <text class="svg-sub" x="315" y="173" text-anchor="middle">טווח (y = 0)</text>
+    </svg><figcaption>זריקה משופעת מגובה \(H\) במהירות התחלתית \(u\) ובזווית \(\alpha\) מעל האופק.</figcaption></figure>
+    <ol class="prob-parts">
+      <li><span class="part-lbl">א.</span> רשמו את וקטור המיקום \(\vec r(t)\) ואת וקטור המהירות \(\vec v(t)\) של הפגז.</li><li><span class="part-lbl">ב.</span> מצאו את שיא הגובה \(y_{\max}\) מעל המישור התחתון.</li><li><span class="part-lbl">ג.</span> חשבו את זמן המעוף עד הפגיעה במישור התחתון ואת הטווח האופקי \(R\).</li><li><span class="part-lbl">ד.</span> מצאו את גודל מהירות הפגיעה במישור ואת הזווית שיוצר וקטור המהירות מתחת לציר האופקי.</li>
+    </ol>
+    <details class="panel answer-spoiler">
+      <summary><span>הצג תשובה סופית</span></summary>
+      <div class="answer-body">
+        <ul><li><span class="part-lbl">א.</span> \(\vec r(t) = 20t\,\hat x + (45 + 20t - 5t^2)\hat y\,\mathrm{m},\qquad \vec v(t) = \bigl[20\hat x + (20 - 10t)\hat y\bigr]\,\mathrm{m/s}\)</li><li><span class="part-lbl">ב.</span> \(y_{\max} = 65\,\mathrm{m}\)</li><li><span class="part-lbl">ג.</span> \(t_{\text{hit}} = (2 + \sqrt{13})\,\mathrm{s} \approx 5.606\,\mathrm{s},\qquad R = 20(2+\sqrt{13})\,\mathrm{m} \approx 112.11\,\mathrm{m}\)</li><li><span class="part-lbl">ד.</span> \(|\vec v_{\text{hit}}| = 10\sqrt{17}\,\mathrm{m/s} \approx 41.23\,\mathrm{m/s},\qquad \theta = \arctan\!\left(\frac{\sqrt{13}}{2}\right) \approx 60.98^\circ\) מתחת לאופק</li></ul>
+      </div>
+    </details>
+  </div>
+</article>
+
+<article class="problem-card" id="q14" data-diff="medium">
+  <div class="prob-head">
+    <div class="prob-title-wrap">
+      <h3 class="prob-title">שאלה 14 · מכת טניס מעל הרשת ופגיעה בתוך המגרש</h3>
+      <span class="badge badge-med">בינוני</span>
+      <span class="badge badge-src">סיכום 03 · תנועה קרוב לכדה״א</span>
+    </div>
+    <label class="solve-check">
+      <input type="checkbox" class="js-solve-cb" data-pid="q14">
+      <span>נפתר</span>
+    </label>
+  </div>
+  <div class="prob-body">
+    <p>שחקן טניס חובט בכדור מנקודה \((0,\, 0.9\,\mathrm{m})\) במהירות התחלתית \(\vec v_0 = (20\hat x + 3\hat y)\,\mathrm{m/s}\). הרשת בגובה \(1.0\,\mathrm{m}\) ממוקמת במרחק \(x_1 = 10\,\mathrm{m}\), וקו הסיום של המגרש נמצא במרחק \(x_2 = 20\,\mathrm{m}\) (\(g = 10\,\mathrm{m/s^2}\)).</p>
+    
+    <ol class="prob-parts">
+      <li><span class="part-lbl">א.</span> באיזה גובה עובר הכדור בקו הרשת (\(x_1 = 10\,\mathrm{m}\))? האם הוא עובר מעל הרשת?</li><li><span class="part-lbl">ב.</span> הראו בעזרת חישוב ערך \(y\) בקו הסיום (\(x_2 = 20\,\mathrm{m}\)) שהכדור נוחת בתוך המגרש ולא בחוץ.</li><li><span class="part-lbl">ג.</span> באיזה מרחק אופקי מדויק \(x_{\text{land}}\) פוגע הכדור בקרקע?</li>
+    </ol>
+    <details class="panel answer-spoiler">
+      <summary><span>הצג תשובה סופית</span></summary>
+      <div class="answer-body">
+        <ul><li><span class="part-lbl">א.</span> \(y(t_1=0.5\,\mathrm{s}) = 1.15\,\mathrm{m} &gt; 1.0\,\mathrm{m}\) — הכדור עובר מעל הרשת (במרווח של \(0.15\,\mathrm{m}\)).</li><li><span class="part-lbl">ב.</span> \(y(t_2=1.0\,\mathrm{s}) = -1.1\,\mathrm{m} &lt; 0\) — הכדור פגע בקרקע לפני קו הסיום, ולכן נחת בתוך המגרש.</li><li><span class="part-lbl">ג.</span> \(x_{\text{land}} = 6(1+\sqrt{3})\,\mathrm{m} \approx 16.39\,\mathrm{m}\)</li></ul>
+      </div>
+    </details>
+  </div>
+</article>
+
+<article class="problem-card" id="q15" data-diff="hard">
+  <div class="prob-head">
+    <div class="prob-title-wrap">
+      <h3 class="prob-title">שאלה 15 · שחרור מטען ממטוס ויירוט באוויר</h3>
+      <span class="badge badge-hard">מתקדם</span>
+      <span class="badge badge-src">סיכום 03 · תנועה קרוב לכדה״א</span>
+    </div>
+    <label class="solve-check">
+      <input type="checkbox" class="js-solve-cb" data-pid="q15">
+      <span>נפתר</span>
+    </label>
+  </div>
+  <div class="prob-body">
+    <p>מטוס טס אופקית בגובה \(H = 500\,\mathrm{m}\) במהירות קבועה \(v_p = 360\,\mathrm{km/h}\). ברגע \(t = 0\) הוא חולף מעל הנקודה \(x = 0\) ומשחרר חבילת אספקה (ללא מהירות התחלתית ביחס למטוס, \(g = 10\,\mathrm{m/s^2}\)).</p>
+    
+    <ol class="prob-parts">
+      <li><span class="part-lbl">א.</span> תוך כמה זמן תפגע החבילה בקרקע, ובאיזה מרחק אופקי \(x_f\) יש לשחרר אותה לפני המטרה?</li><li><span class="part-lbl">ב.</span> מצאו את המיקום \(\vec r_1\) והמהירות \(\vec v_1\) של החבילה ברגע \(t_1 = 5\,\mathrm{s}\).</li><li><span class="part-lbl">ג.</span> ניסוי יירוט: ברגע \(t = 0\) משגרים מן הקרקע בנקודה \((x_d = 875\,\mathrm{m},\, y_d = 0)\) קפסולת יירוט במהירות התחלתית \(u_d\) ובזווית \(\theta\) מעל ציר \(+\hat x\), כך שתפגע בחבילה באוויר בדיוק ברגע \(t_1 = 5\,\mathrm{s}\). מצאו את וקטור המהירות ההתחלתי \(\vec u_d\), את גודלו \(u_d\) ואת הזווית \(\theta\).</li>
+    </ol>
+    <details class="panel answer-spoiler">
+      <summary><span>הצג תשובה סופית</span></summary>
+      <div class="answer-body">
+        <ul><li><span class="part-lbl">א.</span> \(t_f = 10\,\mathrm{s},\qquad x_f = 1000\,\mathrm{m}\)</li><li><span class="part-lbl">ב.</span> \(\vec r_1 = (500\hat x + 375\hat y)\,\mathrm{m},\qquad \vec v_1 = (100\hat x - 50\hat y)\,\mathrm{m/s}\)</li><li><span class="part-lbl">ג.</span> \(\vec u_d = (-75\hat x + 100\hat y)\,\mathrm{m/s},\quad u_d = 125\,\mathrm{m/s},\quad \theta \approx 126.87^\circ\) מעל \(+\hat x\) (\(53.13^\circ\) מעל \(-\hat x\))</li></ul>
+      </div>
+    </details>
+  </div>
+</article>
+
+</section>
+<section id="ch4-probs">
+  <h2 class="chapter-title">פרק 4 · חוקי ניוטון, כוחות וגרביטציה <span class="ltr">(16–20)</span></h2>
+  
+<article class="problem-card" id="q16" data-diff="easy">
+  <div class="prob-head">
+    <div class="prob-title-wrap">
+      <h3 class="prob-title">שאלה 16 · החוק השני והשלישי, יחידות dyne וכוח נורמלי</h3>
+      <span class="badge badge-easy">קל</span>
+      <span class="badge badge-src">סיכום 04 · חוקי ניוטון + כוחות</span>
+    </div>
+    <label class="solve-check">
+      <input type="checkbox" class="js-solve-cb" data-pid="q16">
+      <span>נפתר</span>
+    </label>
+  </div>
+  <div class="prob-body">
+    <p>גוף במסה \(m = 2\,\mathrm{kg}\) נמצא בחלל עמוק (ללא כבידה), ופועל עליו כוח קבוע \(\vec F = (12\hat x - 5\hat y)\,\mathrm{N}\). בחלק נפרד, ספר במסה \(M = 4\,\mathrm{kg}\) מונח במנוחה על שולחן אופקי (\(g = 10\,\mathrm{m/s^2}\)) ומישהו לוחץ עליו כלפי מטה בכוח \(F_{\text{press}} = 20\,\mathrm{N}\).</p>
+    
+    <ol class="prob-parts">
+      <li><span class="part-lbl">א.</span> מצאו את וקטור התאוצה \(\vec a\) של הגוף בחלל ואת גודל הכוח \(|\vec F|\) ביחידות <span class='ltr'>N</span> וביחידות <span class='ltr'>dyne</span>.</li><li><span class="part-lbl">ב.</span> מהו הכוח הנורמלי \(N\) שמפעיל השולחן על הספר?</li><li><span class="part-lbl">ג.</span> מיהו הכוח המתאים לפי החוק השלישי של ניוטון לכוח הכובד שמפעיל כדור הארץ על הספר, ומדוע אין לחבר אותו עם \(N\) באותה משוואת כוחות?</li>
+    </ol>
+    <details class="panel answer-spoiler">
+      <summary><span>הצג תשובה סופית</span></summary>
+      <div class="answer-body">
+        <ul><li><span class="part-lbl">א.</span> \(\vec a = (6\hat x - 2.5\hat y)\,\mathrm{m/s^2},\qquad |\vec F| = 13\,\mathrm{N} = 1.3\times 10^6\,\mathrm{dyne}\)</li><li><span class="part-lbl">ב.</span> \(N = 60\,\mathrm{N}\)</li><li><span class="part-lbl">ג.</span> משיכת הספר את כדור הארץ כלפי מעלה (בגודל \(40\,\mathrm{N}\)); אין לחבר זוג פעולה-תגובה כי הם פועלים על <u>גופים שונים</u>.</li></ul>
+      </div>
+    </details>
+  </div>
+</article>
+
+<article class="problem-card" id="q17" data-diff="easy">
+  <div class="prob-head">
+    <div class="prob-title-wrap">
+      <h3 class="prob-title">שאלה 17 · שיווי משקל של מסה התלויה על שלושה חוטים</h3>
+      <span class="badge badge-easy">קל</span>
+      <span class="badge badge-src">סיכום כוחות · מתיחות בחוט</span>
+    </div>
+    <label class="solve-check">
+      <input type="checkbox" class="js-solve-cb" data-pid="q17">
+      <span>נפתר</span>
+    </label>
+  </div>
+  <div class="prob-body">
+    <p>מסה \(m = 6\,\mathrm{kg}\) תלויה במנוחה על חוט אנכי המחובר לצומת של שני חוטים קלים היוצאים מן התקרה בזוויות \(30^\circ\) (חוט שמאלי \(T_1\)) ו-\(60^\circ\) (חוט ימני \(T_2\)) ביחס לתקרה האופקית, כמתואר באיור (\(g = 10\,\mathrm{m/s^2}\)).</p>
+    <figure class="diagram"><svg viewBox="0 0 320 185" width="330" role="img" aria-label="תרשים תליית מסה על שלושה חוטים">
+    <rect x="40" y="12" width="240" height="12" fill="url(#hatch)" stroke="#27272A" stroke-width="1.2"/>
+    <line class="svg-line" x1="40" y1="24" x2="280" y2="24"/>
+    <line class="svg-line" x1="75" y1="24" x2="155" y2="96"/>
+    <line class="svg-line" x1="245" y1="24" x2="155" y2="96"/>
+    <line class="svg-line" x1="155" y1="96" x2="155" y2="132"/>
+    <circle cx="155" cy="96" r="3.5" fill="#18181B"/>
+    <rect class="svg-box" x="135" y="132" width="40" height="28"/>
+    <text class="svg-txt" x="155" y="150" text-anchor="middle">m</text>
+    <line class="svg-dash" x1="155" y1="24" x2="155" y2="96"/>
+    <path class="svg-thin" d="M 105 24 A 30 30 0 0 1 98 44"/>
+    <text class="svg-sub" x="108" y="40">30°</text>
+    <path class="svg-thin" d="M 215 24 A 30 30 0 0 0 222 44"/>
+    <text class="svg-sub" x="195" y="40">60°</text>
+    <line class="svg-vec" x1="155" y1="96" x2="112" y2="57" marker-end="url(#ah-blue)"/>
+    <text class="svg-lbl-b" x="95" y="64">T₁</text>
+    <line class="svg-vec" x1="155" y1="96" x2="202" y2="59" marker-end="url(#ah-blue)"/>
+    <text class="svg-lbl-b" x="206" y="64">T₂</text>
+    <line class="svg-alert" x1="155" y1="160" x2="155" y2="180" marker-end="url(#ah-red)"/>
+    <text class="svg-lbl-r" x="164" y="177">mg</text>
+    </svg><figcaption>מסה \(m\) תלויה בשיווי משקל על שלושה חוטים חסרי מסה.</figcaption></figure>
+    <ol class="prob-parts">
+      <li><span class="part-lbl">א.</span> מהי המתיחות \(T_3\) בחוט האנכי התחתון?</li><li><span class="part-lbl">ב.</span> רשמו את משוואות שיווי המשקל של הצומת בציר האופקי \(\hat x\) ובציר האנכי \(\hat y\).</li><li><span class="part-lbl">ג.</span> פתרו את המערכת ומצאו את המתיחויות \(T_1\) ו-\(T_2\) (במדויק ובערך עשרוני).</li>
+    </ol>
+    <details class="panel answer-spoiler">
+      <summary><span>הצג תשובה סופית</span></summary>
+      <div class="answer-body">
+        <ul><li><span class="part-lbl">א.</span> \(T_3 = 60\,\mathrm{N}\)</li><li><span class="part-lbl">ב.</span> \(T_2\cos 60^\circ - T_1\cos 30^\circ = 0,\qquad T_1\sin 30^\circ + T_2\sin 60^\circ - mg = 0\)</li><li><span class="part-lbl">ג.</span> \(T_1 = 30\,\mathrm{N},\qquad T_2 = 30\sqrt{3}\,\mathrm{N} \approx 51.96\,\mathrm{N}\)</li></ul>
+      </div>
+    </details>
+  </div>
+</article>
+
+<article class="problem-card" id="q18" data-diff="medium">
+  <div class="prob-head">
+    <div class="prob-title-wrap">
+      <h3 class="prob-title">שאלה 18 · מישור משופע חלק, גלגלת וניתוק חוט</h3>
+      <span class="badge badge-med">בינוני</span>
+      <span class="badge badge-src">סיכום כוחות · משטח משופע</span>
+    </div>
+    <label class="solve-check">
+      <input type="checkbox" class="js-solve-cb" data-pid="q18">
+      <span>נפתר</span>
+    </label>
+  </div>
+  <div class="prob-body">
+    <p>גוף שמסתו \(m_1 = 4\,\mathrm{kg}\) מונח על מישור משופע <u>חלק</u> בזווית \(30^\circ\) לאופק, ומחובר בחוט אידיאלי דרך גלגלת חסרת מסה וחיכוך אל גוף תלוי שמסתו \(m_2\) (\(g = 10\,\mathrm{m/s^2}\)).</p>
+    <figure class="diagram"><svg viewBox="0 0 335 170" width="340" role="img" aria-label="תרשים מישור משופע וגלגלת">
+    <line class="svg-thin" x1="20" y1="156" x2="325" y2="156"/>
+    <polygon points="45,156 235,156 235,54" fill="#F7F8FA" stroke="#27272A" stroke-width="1.5"/>
+    <path class="svg-thin" d="M 88 156 A 43 43 0 0 0 82 136"/>
+    <text class="svg-sub" x="94" y="149">30°</text>
+    <!-- Block m1 -->
+    <g transform="translate(132, 108) rotate(-28.2)">
+      <rect class="svg-box" x="-22" y="-24" width="44" height="24"/>
+      <text class="svg-txt" x="0" y="-8" text-anchor="middle">m₁</text>
+    </g>
+    <!-- Pulley -->
+    <line class="svg-line" x1="235" y1="54" x2="250" y2="41"/>
+    <circle cx="253" cy="39" r="10" fill="#FFFFFF" stroke="#27272A" stroke-width="1.5"/>
+    <circle cx="253" cy="39" r="2.2" fill="#18181B"/>
+    <!-- String -->
+    <line class="svg-line" x1="145" y1="88" x2="246" y2="32"/>
+    <line class="svg-line" x1="263" y1="39" x2="263" y2="108"/>
+    <rect class="svg-box" x="247" y="108" width="32" height="28"/>
+    <text class="svg-txt" x="263" y="126" text-anchor="middle">m₂</text>
+    <text class="svg-lbl-b" x="195" y="54">T</text>
+    <text class="svg-lbl-b" x="272" y="80">T</text>
+    </svg><figcaption>גוף \(m_1\) על מישור משופע חלק בזווית \(30^\circ\), מחובר בחוט דרך גלגלת למסה \(m_2\).</figcaption></figure>
+    <ol class="prob-parts">
+      <li><span class="part-lbl">א.</span> מהי המסה \(m_{2,\text{eq}}\) שתידרש כדי שהמערכת תישאר במנוחה, ומהם אז \(T\) ו-\(N\)?</li><li><span class="part-lbl">ב.</span> מציבים כעת \(m_2 = 6\,\mathrm{kg}\) ומשחררים את המערכת ממנוחה. מצאו את גודל התאוצה \(a\) של הגופים ואת המתיחות \(T\) בחוט.</li><li><span class="part-lbl">ג.</span> ברגע שבו מהירות המערכת היא \(5\,\mathrm{m/s}\) (כאשר \(m_1\) עולה במעלה המדרון), נקרע החוט. תוך כמה זמן מרגע הקריעה ייעצר \(m_1\) רגעית על המדרון החלק?</li>
+    </ol>
+    <details class="panel answer-spoiler">
+      <summary><span>הצג תשובה סופית</span></summary>
+      <div class="answer-body">
+        <ul><li><span class="part-lbl">א.</span> \(m_{2,\text{eq}} = 2\,\mathrm{kg},\qquad T = 20\,\mathrm{N},\qquad N = 20\sqrt{3}\,\mathrm{N} \approx 34.64\,\mathrm{N}\)</li><li><span class="part-lbl">ב.</span> \(a = 4\,\mathrm{m/s^2},\qquad T = 36\,\mathrm{N}\)</li><li><span class="part-lbl">ג.</span> \(t_{\text{stop}} = 1\,\mathrm{s}\)</li></ul>
+      </div>
+    </details>
+  </div>
+</article>
+
+<article class="problem-card" id="q19" data-diff="medium">
+  <div class="prob-head">
+    <div class="prob-title-wrap">
+      <h3 class="prob-title">שאלה 19 · שלושה גופים צמודים וכוחות מגע פנימיים</h3>
+      <span class="badge badge-med">בינוני</span>
+      <span class="badge badge-src">סיכום 04 · חוקי ניוטון</span>
+    </div>
+    <label class="solve-check">
+      <input type="checkbox" class="js-solve-cb" data-pid="q19">
+      <span>נפתר</span>
+    </label>
+  </div>
+  <div class="prob-body">
+    <p>שלוש תיבות במגע זו בזו מונחות בשורה על משטח אופקי חלק: \(m_1 = 2\,\mathrm{kg}\) (שמאל), \(m_2 = 3\,\mathrm{kg}\) (אמצע), \(m_3 = 5\,\mathrm{kg}\) (ימין).</p>
+    
+    <ol class="prob-parts">
+      <li><span class="part-lbl">א.</span> דוחפים את \(m_1\) ימינה בכוח אופקי קבוע \(F = 40\,\mathrm{N}\). מצאו את תאוצת המערכת, את כוח המגע \(N_{12}\) בין \(m_1\) ל-\(m_2\), ואת כוח המגע \(N_{23}\) בין \(m_2\) ל-\(m_3\).</li><li><span class="part-lbl">ב.</span> כעת מפעילים את אותו כוח \(F = 40\,\mathrm{N}\) משמאל-מימין (דוחפים את \(m_3\) שמאלה). האם התאוצה וגודלי כוחות המגע הפנימיים משתנים? חשבו את \(N'_{32}\) ואת \(N'_{21}\).</li>
+    </ol>
+    <details class="panel answer-spoiler">
+      <summary><span>הצג תשובה סופית</span></summary>
+      <div class="answer-body">
+        <ul><li><span class="part-lbl">א.</span> \(a = 4\,\mathrm{m/s^2},\qquad N_{12} = 32\,\mathrm{N},\qquad N_{23} = 20\,\mathrm{N}\)</li><li><span class="part-lbl">ב.</span> התאוצה זהה (\(4\,\mathrm{m/s^2}\)) אך כוחות המגע הפנימיים קטנים: \(N'_{32} = 20\,\mathrm{N},\quad N'_{21} = 8\,\mathrm{N}\)</li></ul>
+      </div>
+    </details>
+  </div>
+</article>
+
+<article class="problem-card" id="q20" data-diff="hard">
+  <div class="prob-head">
+    <div class="prob-title-wrap">
+      <h3 class="prob-title">שאלה 20 · חוק הכבידה העולמי, תאוצת הכובד בגובה ונקודת אפס-משיכה</h3>
+      <span class="badge badge-hard">מתקדם</span>
+      <span class="badge badge-src">סיכום כוחות · גרביטציה</span>
+    </div>
+    <label class="solve-check">
+      <input type="checkbox" class="js-solve-cb" data-pid="q20">
+      <span>נפתר</span>
+    </label>
+  </div>
+  <div class="prob-body">
+    <p>בסיכום כוחות מפותח קשר הגרביטציה \(F_g = G\frac{m_1 m_2}{r^2}\) עבור \(G = 6.67\times 10^{-11}\,\mathrm{m^3/(kg\cdot s^2)}\), מסת כדור הארץ \(M_E = 6.0\times 10^{24}\,\mathrm{kg}\) ורדיוסו \(R_E = 6.4\times 10^6\,\mathrm{m}\).</p>
+    
+    <ol class="prob-parts">
+      <li><span class="part-lbl">א.</span> חשבו מתוך הנתונים את תאוצת הנפילה החופשית \(g_0\) על פני כדור הארץ (\(H = 0\)).</li><li><span class="part-lbl">ב.</span> באיזה גובה \(H\) מעל פני כדור הארץ יורדת תאוצת הכובד לתשיעית מערכה על פני הקרקע (\(g(H) = \frac{1}{9}g_0\))?</li><li><span class="part-lbl">ג.</span> מסת הירח היא \(M_M = \frac{1}{81}M_E\) והמרחק בין מרכז כדור הארץ למרכז הירח הוא \(D = 3.84\times 10^8\,\mathrm{m}\). באיזה מרחק \(x\) ממרכז כדור הארץ (על הקו המחבר ביניהם) שקול כוחות הכבידה על חללית מתאפס?</li>
+    </ol>
+    <details class="panel answer-spoiler">
+      <summary><span>הצג תשובה סופית</span></summary>
+      <div class="answer-body">
+        <ul><li><span class="part-lbl">א.</span> \(g_0 = \frac{GM_E}{R_E^2} \approx 9.77\,\mathrm{m/s^2}\)</li><li><span class="part-lbl">ב.</span> \(H = 2R_E = 1.28\times 10^7\,\mathrm{m}\) (\(12,800\,\mathrm{km}\))</li><li><span class="part-lbl">ג.</span> \(x = \frac{9}{10}D = 3.456\times 10^8\,\mathrm{m}\)</li></ul>
+      </div>
+    </details>
+  </div>
+</article>
+
+</section>
+
+<section id="ch5-probs">
+  <h2 class="chapter-title">פרק 5 · כוח החיכוך הסטטי והקינטי <span class="ltr">(21–25)</span></h2>
+  
+<article class="problem-card" id="q21" data-diff="easy">
+  <div class="prob-head">
+    <div class="prob-title-wrap">
+      <h3 class="prob-title">שאלה 21 · חיכוך סטטי ככוח תגובה מול חיכוך קינטי</h3>
+      <span class="badge badge-easy">קל</span>
+      <span class="badge badge-src">סיכום 05a · חיכוך</span>
+    </div>
+    <label class="solve-check">
+      <input type="checkbox" class="js-solve-cb" data-pid="q21">
+      <span>נפתר</span>
+    </label>
+  </div>
+  <div class="prob-body">
+    <p>גוף במסה \(m = 5\,\mathrm{kg}\) מונח במנוחה על שולחן אופקי. מקדם החיכוך הסטטי הוא \(\mu_s = 0.6\) ומקדם החיכוך הקינטי הוא \(\mu_k = 0.4\) (\(g = 10\,\mathrm{m/s^2}\)).</p>
+    
+    <ol class="prob-parts">
+      <li><span class="part-lbl">א.</span> מהו הכוח הנורמלי \(N\) ומהו כוח החיכוך הסטטי המרבי \(f_{s,\max}\)?</li><li><span class="part-lbl">ב.</span> מפעילים על הגוף כוח אופקי ימינה בגודל \(F_1 = 22\,\mathrm{N}\). האם הגוף יתחיל לנוע, ומהו גודל כוח החיכוך הפועל עליו?</li><li><span class="part-lbl">ג.</span> מגדילים את הכוח האופקי ל-\(F_2 = 40\,\mathrm{N}\). מהו כוח החיכוך הפועל כעת ומהי תאוצת הגוף?</li>
+    </ol>
+    <details class="panel answer-spoiler">
+      <summary><span>הצג תשובה סופית</span></summary>
+      <div class="answer-body">
+        <ul><li><span class="part-lbl">א.</span> \(N = 50\,\mathrm{N},\qquad f_{s,\max} = 30\,\mathrm{N}\)</li><li><span class="part-lbl">ב.</span> הגוף נשאר במנוחה (\(22\,\mathrm{N} &lt; 30\,\mathrm{N}\)); \(f_s = 22\,\mathrm{N}\)</li><li><span class="part-lbl">ג.</span> \(f_k = 20\,\mathrm{N},\qquad \vec a = +4\hat x\,\mathrm{m/s^2}\)</li></ul>
+      </div>
+    </details>
+  </div>
+</article>
+
+<article class="problem-card" id="q22" data-diff="easy">
+  <div class="prob-head">
+    <div class="prob-title-wrap">
+      <h3 class="prob-title">שאלה 22 · מרחק בלימה של מכונית: נעילת גלגלים מול ABS וכביש רטוב</h3>
+      <span class="badge badge-easy">קל</span>
+      <span class="badge badge-src">סיכום 05a · חיכוך</span>
+    </div>
+    <label class="solve-check">
+      <input type="checkbox" class="js-solve-cb" data-pid="q22">
+      <span>נפתר</span>
+    </label>
+  </div>
+  <div class="prob-body">
+    <p>מכונית שמסתה \(m = 1000\,\mathrm{kg}\) נוסעת בכביש אופקי ישר במהירות \(v_0 = 72\,\mathrm{km/h}\). מקדמי החיכוך בין הצמיגים לכביש יבש הם \(\mu_s = 0.8\) ו-\(\mu_k = 0.5\) (\(g = 10\,\mathrm{m/s^2}\)).</p>
+    
+    <ol class="prob-parts">
+      <li><span class="part-lbl">א.</span> הנהג בולם בחוזקה והגלגלים ננעלים (החלקה קינטית). מצאו את תאוצת הבלימה ואת מרחק העצירה \(d_k\).</li><li><span class="part-lbl">ב.</span> מערכת <span class='ltr'>ABS</span> מונעת נעילת גלגלים ומאפשרת בלימה מרבית ע״י החיכוך הסטטי. מצאו את מרחק הבלימה המינימלי \(d_s\) ואת המרחק שנחסך לעומת נעילת גלגלים.</li><li><span class="part-lbl">ג.</span> ביום גשום יורד מקדם החיכוך הקינטי ל-\(\mu'_k = 0.2\). מהו מרחק העצירה החדש \(d'_k\) במקרה של נעילת גלגלים?</li>
+    </ol>
+    <details class="panel answer-spoiler">
+      <summary><span>הצג תשובה סופית</span></summary>
+      <div class="answer-body">
+        <ul><li><span class="part-lbl">א.</span> \(a_k = -5\,\mathrm{m/s^2},\qquad d_k = 40\,\mathrm{m}\)</li><li><span class="part-lbl">ב.</span> \(d_s = 25\,\mathrm{m}\) (חיסכון של \(15\,\mathrm{m}\))</li><li><span class="part-lbl">ג.</span> \(d'_k = 100\,\mathrm{m}\) (גדול פי \(2.5\))</li></ul>
+      </div>
+    </details>
+  </div>
+</article>
+
+<article class="problem-card" id="q23" data-diff="medium">
+  <div class="prob-head">
+    <div class="prob-title-wrap">
+      <h3 class="prob-title">שאלה 23 · השוואה בין משיכה לדחיפה בזווית על משטח מחוספס</h3>
+      <span class="badge badge-med">בינוני</span>
+      <span class="badge badge-src">סיכום 05a · חיכוך</span>
+    </div>
+    <label class="solve-check">
+      <input type="checkbox" class="js-solve-cb" data-pid="q23">
+      <span>נפתר</span>
+    </label>
+  </div>
+  <div class="prob-body">
+    <p>תיבה שמסתה \(m = 10\,\mathrm{kg}\) מונחת על רצפה אופקית בעלת מקדם חיכוך קינטי \(\mu_k = 0.2\). מפעילים עליה כוח קבוע שגודלו \(F = 80\,\mathrm{N}\) בזווית \(\alpha = 30^\circ\) ביחס לאופק (\(g = 10\,\mathrm{m/s^2}\)).</p>
+    <figure class="diagram"><svg viewBox="0 0 385 166" width="380" role="img" aria-label="תרשים משיכה מול דחיפה על משטח עם חיכוך">
+    <line class="svg-dash" x1="185" y1="14" x2="185" y2="156"/>
+    <text class="svg-sub" x="95" y="20" text-anchor="middle">משיכה בזווית α</text>
+    <text class="svg-sub" x="285" y="20" text-anchor="middle">דחיפה בזווית α</text>
+    <!-- Pull -->
+    <line class="svg-thin" x1="20" y1="126" x2="168" y2="126"/>
+    <rect class="svg-box" x="62" y="88" width="52" height="38"/>
+    <text class="svg-txt" x="88" y="111" text-anchor="middle">m</text>
+    <line class="svg-dash" x1="114" y1="96" x2="164" y2="96"/>
+    <line class="svg-vec" x1="114" y1="96" x2="158" y2="66" marker-end="url(#ah-blue)"/>
+    <text class="svg-lbl-b" x="150" y="60">F</text>
+    <path class="svg-thin" d="M 140 96 A 26 26 0 0 0 135 82"/>
+    <text class="svg-sub" x="145" y="90">α</text>
+    <line class="svg-alert" x1="62" y1="122" x2="28" y2="122" marker-end="url(#ah-red)"/>
+    <text class="svg-lbl-r" x="28" y="115">f_k</text>
+    <!-- Push -->
+    <line class="svg-thin" x1="202" y1="126" x2="365" y2="126"/>
+    <rect class="svg-box" x="268" y="88" width="52" height="38"/>
+    <text class="svg-txt" x="294" y="111" text-anchor="middle">m</text>
+    <line class="svg-dash" x1="224" y1="96" x2="268" y2="96"/>
+    <line class="svg-vec" x1="224" y1="66" x2="266" y2="95" marker-end="url(#ah-blue)"/>
+    <text class="svg-lbl-b" x="218" y="60">F</text>
+    <path class="svg-thin" d="M 244 96 A 24 24 0 0 1 248 83"/>
+    <text class="svg-sub" x="235" y="91">α</text>
+    <line class="svg-alert" x1="268" y1="122" x2="234" y2="122" marker-end="url(#ah-red)"/>
+    <text class="svg-lbl-r" x="234" y="115">f_k</text>
+    </svg><figcaption>השוואה בין משיכה לדחיפה של גוף בזווית \(\alpha\) על משטח מחוספס.</figcaption></figure>
+    <ol class="prob-parts">
+      <li><span class="part-lbl">א.</span> כאשר <strong>מושכים</strong> את התיבה (\(30^\circ\) מעל האופק), מצאו את הכוח הנורמלי \(N_{\text{pull}}\) ואת תאוצת התיבה \(a_{\text{pull}}\).</li><li><span class="part-lbl">ב.</span> כאשר <strong>דוחפים</strong> את התיבה (\(30^\circ\) מתחת לאופק), מצאו את הכוח הנורמלי \(N_{\text{push}}\) ואת תאוצת התיבה \(a_{\text{push}}\).</li><li><span class="part-lbl">ג.</span> מהו ההפרש \(a_{\text{pull}} - a_{\text{push}}\), ואיזה כוח משיכה מרבי \(F_{\text{lift}}\) בזווית \(30^\circ\) ינתק את התיבה מן הרצפה?</li>
+    </ol>
+    <details class="panel answer-spoiler">
+      <summary><span>הצג תשובה סופית</span></summary>
+      <div class="answer-body">
+        <ul><li><span class="part-lbl">א.</span> \(N_{\text{pull}} = 60\,\mathrm{N},\qquad a_{\text{pull}} = (4\sqrt{3} - 1.2)\,\mathrm{m/s^2} \approx 5.73\,\mathrm{m/s^2}\)</li><li><span class="part-lbl">ב.</span> \(N_{\text{push}} = 140\,\mathrm{N},\qquad a_{\text{push}} = (4\sqrt{3} - 2.8)\,\mathrm{m/s^2} \approx 4.13\,\mathrm{m/s^2}\)</li><li><span class="part-lbl">ג.</span> \(a_{\text{pull}} - a_{\text{push}} = 1.6\,\mathrm{m/s^2},\qquad F_{\text{lift}} = 200\,\mathrm{N}\)</li></ul>
+      </div>
+    </details>
+  </div>
+</article>
+
+<article class="problem-card" id="q24" data-diff="medium">
+  <div class="prob-head">
+    <div class="prob-title-wrap">
+      <h3 class="prob-title">שאלה 24 · מדידת מקדם החיכוך הסטטי ועצירה בשיא מדרון משופע</h3>
+      <span class="badge badge-med">בינוני</span>
+      <span class="badge badge-src">סיכום 05a · חיכוך</span>
+    </div>
+    <label class="solve-check">
+      <input type="checkbox" class="js-solve-cb" data-pid="q24">
+      <span>נפתר</span>
+    </label>
+  </div>
+  <div class="prob-body">
+    <p>גוף מונח על משטח שמגדילים את זווית שיפועו בהדרגה, ומתחיל להחליק ממנוחה בדיוק כאשר זווית המדרון מגיעה ל-\(\alpha_c = 30^\circ\). בניסוי נפרד, מניחים גוף על מדרון בזווית \(\beta = 30^\circ\) שבו \(\mu_s = 0.7\) ו-\(\mu_k = \frac{1}{2\sqrt{3}}\), ומקנים לו מהירות התחלתית \(v_0 = 15\,\mathrm{m/s}\) במעלה המדרון (\(g = 10\,\mathrm{m/s^2}\)).</p>
+    
+    <ol class="prob-parts">
+      <li><span class="part-lbl">א.</span> מהו מקדם החיכוך הסטטי שנמדד בניסוי הראשון (\(\alpha_c = 30^\circ\))?</li><li><span class="part-lbl">ב.</span> בניסוי השני, מצאו את תאוטת הגוף בעת עלייתו במעלה המדרון, את זמן העצירה \(t_{\text{up}}\) ואת המרחק \(d\) שעבר לאורך המדרון.</li><li><span class="part-lbl">ג.</span> האם ברגע העצירה בשיא הגובה יישאר הגוף במנוחה או יחליק בחזרה מטה? נמקו באמצעות השוואת כוחות.</li>
+    </ol>
+    <details class="panel answer-spoiler">
+      <summary><span>הצג תשובה סופית</span></summary>
+      <div class="answer-body">
+        <ul><li><span class="part-lbl">א.</span> \(\mu_{s,1} = \tan 30^\circ = \frac{1}{\sqrt{3}} \approx 0.577\)</li><li><span class="part-lbl">ב.</span> \(a_{\text{up}} = -7.5\,\mathrm{m/s^2},\qquad t_{\text{up}} = 2\,\mathrm{s},\qquad d = 15\,\mathrm{m}\)</li><li><span class="part-lbl">ג.</span> יישאר במנוחה: רכיב הכובד מטה הוא \(0.5mg\), ואילו \(f_{s,\max} = 0.7\cos 30^\circ\,mg \approx 0.606mg &gt; 0.5mg\).</li></ul>
+      </div>
+    </details>
+  </div>
+</article>
+
+<article class="problem-card" id="q25" data-diff="hard">
+  <div class="prob-head">
+    <div class="prob-title-wrap">
+      <h3 class="prob-title">שאלה 25 · תחום שיווי משקל ותנועה במדרון מחוספס עם גלגלת</h3>
+      <span class="badge badge-hard">מתקדם</span>
+      <span class="badge badge-src">סיכום 05a + כוחות</span>
+    </div>
+    <label class="solve-check">
+      <input type="checkbox" class="js-solve-cb" data-pid="q25">
+      <span>נפתר</span>
+    </label>
+  </div>
+  <div class="prob-body">
+    <p>תיבה שמסתה \(m_1 = 4\,\mathrm{kg}\) מונחת על מישור משופע מחוספס בזווית \(30^\circ\) (\(\mu_s = \frac{\sqrt{3}}{4},\; \mu_k = \frac{1}{4\sqrt{3}}\)), ומחוברת בחוט קל דרך גלגלת אידיאלית בראש המדרון למסה תלויה \(m_2\) (\(g = 10\,\mathrm{m/s^2}\)).</p>
+    <figure class="diagram"><svg viewBox="0 0 335 170" width="340" role="img" aria-label="תרשים מדרון מחוספס עם גלגלת">
+    <line class="svg-thin" x1="20" y1="156" x2="325" y2="156"/>
+    <polygon points="45,156 235,156 235,54" fill="#F7F8FA" stroke="#27272A" stroke-width="1.5"/>
+    <path class="svg-thin" d="M 88 156 A 43 43 0 0 0 82 136"/>
+    <text class="svg-sub" x="94" y="149">30°</text>
+    <!-- Block m1 -->
+    <g transform="translate(132, 108) rotate(-28.2)">
+      <rect class="svg-box" x="-22" y="-24" width="44" height="24"/>
+      <text class="svg-txt" x="0" y="-8" text-anchor="middle">m₁</text>
+    </g>
+    <!-- Pulley -->
+    <line class="svg-line" x1="235" y1="54" x2="250" y2="41"/>
+    <circle cx="253" cy="39" r="10" fill="#FFFFFF" stroke="#27272A" stroke-width="1.5"/>
+    <circle cx="253" cy="39" r="2.2" fill="#18181B"/>
+    <!-- String -->
+    <line class="svg-line" x1="145" y1="88" x2="246" y2="32"/>
+    <line class="svg-line" x1="263" y1="39" x2="263" y2="108"/>
+    <rect class="svg-box" x="247" y="108" width="32" height="28"/>
+    <text class="svg-txt" x="263" y="126" text-anchor="middle">m₂</text>
+    <text class="svg-lbl-b" x="195" y="54">T</text>
+    <text class="svg-lbl-b" x="272" y="80">T</text>
+    </svg><figcaption>גוף \(m_1\) על מדרון מחוספס בזווית \(30^\circ\) המחובר למסה תלויה \(m_2\).</figcaption></figure>
+    <ol class="prob-parts">
+      <li><span class="part-lbl">א.</span> מצאו את טווח המסות \([m_{2,\min},\, m_{2,\max}]\) שעבורו המערכת נותרת במנוחה.</li><li><span class="part-lbl">ב.</span> אם מציבים \(m_2 = 3\,\mathrm{kg}\), מהו גודלו וכיוונו של כוח החיכוך הסטטי הפועל על \(m_1\)?</li><li><span class="part-lbl">ג.</span> מציבים כעת \(m_2 = 6\,\mathrm{kg}\) ומשחררים ממנוחה. מצאו את גודל התאוצה \(a\) ואת המתיחות \(T\) בחוט.</li>
+    </ol>
+    <details class="panel answer-spoiler">
+      <summary><span>הצג תשובה סופית</span></summary>
+      <div class="answer-body">
+        <ul><li><span class="part-lbl">א.</span> \(m_2 \in [0.5,\, 3.5]\,\mathrm{kg}\)</li><li><span class="part-lbl">ב.</span> \(f_s = 10\,\mathrm{N}\) במורד המדרון (שכן \(m_2 g = 30\,\mathrm{N} &gt; m_1 g\sin 30^\circ = 20\,\mathrm{N}\))</li><li><span class="part-lbl">ג.</span> \(a = 3.5\,\mathrm{m/s^2},\qquad T = 39\,\mathrm{N}\)</li></ul>
+      </div>
+    </details>
+  </div>
+</article>
+
+</section>
+<section id="ch6-probs">
+  <h2 class="chapter-title">פרק 6 · תנועה מעגלית קצובה <span class="ltr">(26–30)</span></h2>
+  
+<article class="problem-card" id="q26" data-diff="easy">
+  <div class="prob-head">
+    <div class="prob-title-wrap">
+      <h3 class="prob-title">שאלה 26 · רדיאנים, אורך קשת וסיבוב כדור הארץ לפי קו רוחב</h3>
+      <span class="badge badge-easy">קל</span>
+      <span class="badge badge-src">סיכום 06 · תנועה מעגלית</span>
+    </div>
+    <label class="solve-check">
+      <input type="checkbox" class="js-solve-cb" data-pid="q26">
+      <span>נפתר</span>
+    </label>
+  </div>
+  <div class="prob-body">
+    <p>נתון מעגל ברדיוס \(R = 3\,\mathrm{m}\), וכן כדור הארץ ברדיוס \(R_E = 6.4\times 10^6\,\mathrm{m}\) המשלים סיבוב סביב צירו כל \(T_E = 24\,\mathrm{h}\).</p>
+    
+    <ol class="prob-parts">
+      <li><span class="part-lbl">א.</span> המירו זווית של \(120^\circ\) לרדיאנים, וחשבו את אורך הקשת \(s\) המתאימה במעגל שרדיוסו \(R = 3\,\mathrm{m}\).</li><li><span class="part-lbl">ב.</span> חשבו את המהירות הזוויתית \(\omega_E\) של כדור הארץ (ב-\(\mathrm{rad/s}\)) ואת התדירות \(f_E\) (ב-\(\mathrm{Hz}\)).</li><li><span class="part-lbl">ג.</span> חשבו את המהירות הקווית ואת התאוצה הצנטריפטלית של נקודה על קו המשווה, והשוו למהירות הקווית של נקודה בקו רוחב \(60^\circ\) צפון (שם רדיוס המעגל סביב ציר הסיבוב הוא \(R_E\cos 60^\circ\)).</li>
+    </ol>
+    <details class="panel answer-spoiler">
+      <summary><span>הצג תשובה סופית</span></summary>
+      <div class="answer-body">
+        <ul><li><span class="part-lbl">א.</span> \(\theta = \frac{2\pi}{3}\,\mathrm{rad},\qquad s = 2\pi\,\mathrm{m} \approx 6.283\,\mathrm{m}\)</li><li><span class="part-lbl">ב.</span> \(\omega_E = \frac{2\pi}{86400} \approx 7.272\times 10^{-5}\,\mathrm{rad/s},\qquad f_E \approx 1.157\times 10^{-5}\,\mathrm{Hz}\)</li><li><span class="part-lbl">ג.</span> \(v_{\text{eq}} \approx 465.4\,\mathrm{m/s},\quad a_{c,\text{eq}} \approx 0.0338\,\mathrm{m/s^2},\quad v_{60^\circ} \approx 232.7\,\mathrm{m/s}\)</li></ul>
+      </div>
+    </details>
+  </div>
+</article>
+
+<article class="problem-card" id="q27" data-diff="easy">
+  <div class="prob-head">
+    <div class="prob-title-wrap">
+      <h3 class="prob-title">שאלה 27 · מטבע על קרוסלה מסתובבת ופניית מכונית בכביש אופקי</h3>
+      <span class="badge badge-easy">קל</span>
+      <span class="badge badge-src">סיכום 06 · תנועה מעגלית</span>
+    </div>
+    <label class="solve-check">
+      <input type="checkbox" class="js-solve-cb" data-pid="q27">
+      <span>נפתר</span>
+    </label>
+  </div>
+  <div class="prob-body">
+    <p>בשתי מערכות שונות הכוח הצנטריפטלי מסופק ע״י חיכוך סטטי (\(g = 10\,\mathrm{m/s^2}\)):</p>
+    
+    <ol class="prob-parts">
+      <li><span class="part-lbl">א.</span> גוף שמסתו \(m = 2\,\mathrm{kg}\) מונח על רצפת קרוסלה הסובבת בתדירות קבועה \(f = \frac{3}{2\pi}\,\mathrm{Hz}\). מקדם החיכוך הסטטי הוא \(\mu_s = 0.45\). מהו המרחק המרבי \(R_{\max}\) מציר הקרוסלה שבו ניתן להניח את הגוף בלי שיעוף החוצה?</li><li><span class="part-lbl">ב.</span> מכונית נוסעת במהירות \(v = 72\,\mathrm{km/h}\) על כביש אופקי עם מקדם חיכוך סטטי \(\mu_s = 0.5\). מהו רדיוס הסיבוב המינימלי \(R_{\min}\) שהמכונית יכולה לבצע בבטחה בלי להחליק?</li>
+    </ol>
+    <details class="panel answer-spoiler">
+      <summary><span>הצג תשובה סופית</span></summary>
+      <div class="answer-body">
+        <ul><li><span class="part-lbl">א.</span> \(\omega = 3\,\mathrm{rad/s},\qquad R_{\max} = 0.5\,\mathrm{m}\)</li><li><span class="part-lbl">ב.</span> \(v = 20\,\mathrm{m/s},\qquad R_{\min} = 80\,\mathrm{m}\)</li></ul>
+      </div>
+    </details>
+  </div>
+</article>
+
+<article class="problem-card" id="q28" data-diff="medium">
+  <div class="prob-head">
+    <div class="prob-title-wrap">
+      <h3 class="prob-title">שאלה 28 · מטוטלת קונית (תנועה מעגלית במישור אופקי)</h3>
+      <span class="badge badge-med">בינוני</span>
+      <span class="badge badge-src">סיכום 06 · תנועה מעגלית</span>
+    </div>
+    <label class="solve-check">
+      <input type="checkbox" class="js-solve-cb" data-pid="q28">
+      <span>נפתר</span>
+    </label>
+  </div>
+  <div class="prob-body">
+    <p>גוף שמסתו \(m = 2\,\mathrm{kg}\) קשור לחוט קל באורך \(l = 1.25\,\mathrm{m}\) וסובב במעגל אופקי כך שהחוט יוצר זווית קבועה \(\alpha = 60^\circ\) עם האנך (\(g = 10\,\mathrm{m/s^2}\)).</p>
+    <figure class="diagram"><svg viewBox="0 0 280 185" width="290" role="img" aria-label="תרשים מטוטלת קונית">
+    <rect x="75" y="12" width="130" height="10" fill="url(#hatch)" stroke="#27272A" stroke-width="1.2"/>
+    <line class="svg-line" x1="75" y1="22" x2="205" y2="22"/>
+    <line class="svg-dash" x1="140" y1="22" x2="140" y2="148"/>
+    <ellipse cx="140" cy="140" rx="78" ry="22" fill="none" stroke="#9CA3AF" stroke-width="1.2" stroke-dasharray="4 3"/>
+    <line class="svg-line" x1="140" y1="22" x2="212" y2="132"/>
+    <path class="svg-thin" d="M 140 62 A 40 40 0 0 0 162 55"/>
+    <text class="svg-sub" x="148" y="50">α</text>
+    <text class="svg-txt" x="184" y="76">l</text>
+    <line class="svg-dash" x1="140" y1="132" x2="212" y2="132"/>
+    <text class="svg-sub" x="176" y="127">R</text>
+    <circle class="svg-box" cx="212" cy="132" r="9"/>
+    <text class="svg-txt" x="226" y="135">m</text>
+    <line class="svg-vec" x1="212" y1="132" x2="188" y2="95" marker-end="url(#ah-blue)"/>
+    <text class="svg-lbl-b" x="176" y="95">T</text>
+    <line class="svg-alert" x1="212" y1="141" x2="212" y2="174" marker-end="url(#ah-red)"/>
+    <text class="svg-lbl-r" x="220" y="172">mg</text>
+    </svg><figcaption>מטוטלת קונית באורך \(l\) הנעה במעגל אופקי ברדיוס \(R = l\sin\alpha\).</figcaption></figure>
+    <ol class="prob-parts">
+      <li><span class="part-lbl">א.</span> מצאו את המתיחות \(T\) בחוט ואת רדיוס המעגל האופקי \(R\).</li><li><span class="part-lbl">ב.</span> חשבו את המהירות הזוויתית \(\omega\) ואת זמן המחזור \(T_{\text{rev}}\) של הסיבוב.</li><li><span class="part-lbl">ג.</span> חשבו את גודל המהירות הקווית \(v\) של הגוף ואת גודל הכוח הצנטריפטלי \(F_c\).</li>
+    </ol>
+    <details class="panel answer-spoiler">
+      <summary><span>הצג תשובה סופית</span></summary>
+      <div class="answer-body">
+        <ul><li><span class="part-lbl">א.</span> \(T = 40\,\mathrm{N},\qquad R = \frac{5\sqrt{3}}{8}\,\mathrm{m} \approx 1.083\,\mathrm{m}\)</li><li><span class="part-lbl">ב.</span> \(\omega = 4\,\mathrm{rad/s},\qquad T_{\text{rev}} = \frac{\pi}{2}\,\mathrm{s} \approx 1.571\,\mathrm{s}\)</li><li><span class="part-lbl">ג.</span> \(v = \frac{5\sqrt{3}}{2}\,\mathrm{m/s} \approx 4.33\,\mathrm{m/s},\qquad F_c = 20\sqrt{3}\,\mathrm{N} \approx 34.64\,\mathrm{N}\)</li></ul>
+      </div>
+    </details>
+  </div>
+</article>
+
+<article class="problem-card" id="q29" data-diff="medium">
+  <div class="prob-head">
+    <div class="prob-title-wrap">
+      <h3 class="prob-title">שאלה 29 · עקומה משופעת חלקה ומתקן רוטור (תוף מסתובב)</h3>
+      <span class="badge badge-med">בינוני</span>
+      <span class="badge badge-src">סיכום 06 · תנועה מעגלית</span>
+    </div>
+    <label class="solve-check">
+      <input type="checkbox" class="js-solve-cb" data-pid="q29">
+      <span>נפתר</span>
+    </label>
+  </div>
+  <div class="prob-body">
+    <p>עסקו בשתי בעיות של הכוח הצנטריפטלי ללא כוח חיצוני של מנוע (\(g = 10\,\mathrm{m/s^2}\)):</p>
+    
+    <ol class="prob-parts">
+      <li><span class="part-lbl">א.</span> עיקול בכביש מהיר בנוי בשיפוע צד חלק (ללא חיכוך) בזווית \(\theta = 30^\circ\) לאופק וברדיוס \(R = 40\sqrt{3}\,\mathrm{m}\). מהי המהירות המדויקת \(v\) שבה מכונית תעבור את העיקול בלי להחליק מעלה או מטה?</li><li><span class="part-lbl">ב.</span> במתקן לונה-פארק גלילי (רוטור) ברדיוס \(R_0 = 2.5\,\mathrm{m}\) עומד נוסע צמוד לדופן הפנימית האנכית. מקדם החיכוך הסטטי בין הנוסע לקיר הוא \(\mu_s = 0.4\). הרצפה נשמטת תחת רגליו — מהי המהירות הזוויתית המינימלית \(\omega_{\min}\) שתמנע ממנו להחליק מטה?</li>
+    </ol>
+    <details class="panel answer-spoiler">
+      <summary><span>הצג תשובה סופית</span></summary>
+      <div class="answer-body">
+        <ul><li><span class="part-lbl">א.</span> \(v = 20\,\mathrm{m/s} = 72\,\mathrm{km/h}\)</li><li><span class="part-lbl">ב.</span> \(\omega_{\min} = \sqrt{10}\,\mathrm{rad/s} \approx 3.162\,\mathrm{rad/s}\)</li></ul>
+      </div>
+    </details>
+  </div>
+</article>
+
+<article class="problem-card" id="q30" data-diff="hard">
+  <div class="prob-head">
+    <div class="prob-title-wrap">
+      <h3 class="prob-title">שאלה 30 · מסלולים מעגליים גרביטציוניים ולוויין גיאו-סינכרוני</h3>
+      <span class="badge badge-hard">מתקדם</span>
+      <span class="badge badge-src">סיכום 06 · תרגיל מתקדם</span>
+    </div>
+    <label class="solve-check">
+      <input type="checkbox" class="js-solve-cb" data-pid="q30">
+      <span>נפתר</span>
+    </label>
+  </div>
+  <div class="prob-body">
+    <p>כדור הארץ (מסתו \(M_E = 6.0\times 10^{24}\,\mathrm{kg}\) ורדיוסו \(R_E = 6.4\times 10^6\,\mathrm{m}\)) מחזיק לוויינים במסלול מעגלי באמצעות כוח הכבידה העולמי (\(G = 6.67\times 10^{-11}\,\mathrm{m^3/(kg\cdot s^2)}\)).</p>
+    
+    <ol class="prob-parts">
+      <li><span class="part-lbl">א.</span> לוויין תצפית נע במסלול מעגלי בגובה \(H = 3.6\times 10^6\,\mathrm{m}\) מעל פני כדור הארץ. מצאו את מהירותו המשיקית \(v\) ואת זמן ההקפה שלו \(T\).</li><li><span class="part-lbl">ב.</span> לוויין תקשורת גיאו-סינכרוני משלים הקפה אחת סביב כדור הארץ בדיוק ב-\(T_{\text{geo}} = 24\,\mathrm{h}\). מצאו את רדיוס המסלול \(r_{\text{geo}}\) ממרכז כדור הארץ ואת גובהו \(H_{\text{geo}}\) מעל פני הקרקע.</li>
+    </ol>
+    <details class="panel answer-spoiler">
+      <summary><span>הצג תשובה סופית</span></summary>
+      <div class="answer-body">
+        <ul><li><span class="part-lbl">א.</span> \(r = 1.0\times 10^7\,\mathrm{m};\quad v \approx 6.326\times 10^3\,\mathrm{m/s},\quad T \approx 9.93\times 10^3\,\mathrm{s}\) (\(\approx 2.76\,\mathrm{h}\))</li><li><span class="part-lbl">ב.</span> \(r_{\text{geo}} \approx 4.229\times 10^7\,\mathrm{m},\qquad H_{\text{geo}} \approx 3.589\times 10^7\,\mathrm{m}\) (\(\approx 35,890\,\mathrm{km}\))</li></ul>
+      </div>
+    </details>
+  </div>
+</article>
+
+</section>
+<section id="ch7-probs">
+  <h2 class="chapter-title">פרק 7 · מכפלה סקלרית, עבודה ושימור אנרגיה <span class="ltr">(31–35)</span></h2>
+  
+<article class="problem-card" id="q31" data-diff="easy">
+  <div class="prob-head">
+    <div class="prob-title-wrap">
+      <h3 class="prob-title">שאלה 31 · מכפלה סקלרית, עבודה של כוח קבוע ומשפט העבודה-אנרגיה</h3>
+      <span class="badge badge-easy">קל</span>
+      <span class="badge badge-src">סיכום 07 · עבודה ואנרגיה</span>
+    </div>
+    <label class="solve-check">
+      <input type="checkbox" class="js-solve-cb" data-pid="q31">
+      <span>נפתר</span>
+    </label>
+  </div>
+  <div class="prob-body">
+    <p>על גוף במסה \(m = 2\,\mathrm{kg}\) פועל כוח קבוע \(\vec F = (4\hat x + 3\hat y - 2\hat z)\,\mathrm{N}\) בעת שהוא עובר העתק \(\Delta\vec r = (2\hat x - 2\hat y + 5\hat z)\,\mathrm{m}\) (הניחו שזהו הכוח הכולל).</p>
+    
+    <ol class="prob-parts">
+      <li><span class="part-lbl">א.</span> חשבו את העבודה \(W\) שביצע הכוח \(\vec F\) ואת הזווית \(\alpha\) בין \(\vec F\) ל-\(\Delta\vec r\).</li><li><span class="part-lbl">ב.</span> אם הגוף נכנס לקטע במהירות שגודלה \(v_1 = 5\,\mathrm{m/s}\), מה יהיה גודל מהירותו \(v_2\) בסוף ההעתק?</li><li><span class="part-lbl">ג.</span> הסבירו בקצרה מדוע הכוח הנורמלי של משטח והכוח הצנטריפטלי בתנועה מעגלית אינם מבצעים עבודה מכנית לעולם.</li>
+    </ol>
+    <details class="panel answer-spoiler">
+      <summary><span>הצג תשובה סופית</span></summary>
+      <div class="answer-body">
+        <ul><li><span class="part-lbl">א.</span> \(W = -8\,\mathrm{J},\qquad \alpha = \arccos\!\left(-\frac{8}{\sqrt{957}}\right) \approx 105.0^\circ\)</li><li><span class="part-lbl">ב.</span> \(v_2 = \sqrt{17}\,\mathrm{m/s} \approx 4.123\,\mathrm{m/s}\)</li><li><span class="part-lbl">ג.</span> שני הכוחות ניצבים תמיד לווקטור ההעתק האינפיניטסימלי \(d\vec r\) (\(\cos 90^\circ = 0\)).</li></ul>
+      </div>
+    </details>
+  </div>
+</article>
+
+<article class="problem-card" id="q32" data-diff="easy">
+  <div class="prob-head">
+    <div class="prob-title-wrap">
+      <h3 class="prob-title">שאלה 32 · שימור אנרגיה מכנית בגלישה ובשיא זריקה משופעת</h3>
+      <span class="badge badge-easy">קל</span>
+      <span class="badge badge-src">סיכום 07 · עבודה ואנרגיה</span>
+    </div>
+    <label class="solve-check">
+      <input type="checkbox" class="js-solve-cb" data-pid="q32">
+      <span>נפתר</span>
+    </label>
+  </div>
+  <div class="prob-body">
+    <p>בשתי הבעיות הבאות אין חיכוך והכוח הפועל (המבצע עבודה) הוא כוח הכובד בלבד (\(g = 10\,\mathrm{m/s^2}\)):</p>
+    
+    <ol class="prob-parts">
+      <li><span class="part-lbl">א.</span> גולש סקי (\(m = 70\,\mathrm{kg}\)) יוצא ממנוחה מראש מדרון חלק בגובה \(h_1 = 45\,\mathrm{m}\). מהי מהירותו בגובה הקרקע (\(h_2 = 0\)), ומהי מהירותו בנקודה שגובהה \(h_3 = 25\,\mathrm{m}\)?</li><li><span class="part-lbl">ב.</span> כדור נזרק מפני הקרקע במהירות \(v_0 = 20\,\mathrm{m/s}\) ובזווית \(\beta = 60^\circ\) מעל האופק. השתמשו בחוק שימור האנרגיה המכנית (תוך התחשבות באנרגיה הקינטית האופקית בשיא!) כדי למצוא את שיא הגובה \(H_{\max}\).</li>
+    </ol>
+    <details class="panel answer-spoiler">
+      <summary><span>הצג תשובה סופית</span></summary>
+      <div class="answer-body">
+        <ul><li><span class="part-lbl">א.</span> \(v_2 = 30\,\mathrm{m/s} = 108\,\mathrm{km/h},\qquad v_3 = 20\,\mathrm{m/s}\)</li><li><span class="part-lbl">ב.</span> \(v_{\text{peak}} = 10\,\mathrm{m/s},\qquad H_{\max} = 15\,\mathrm{m}\)</li></ul>
+      </div>
+    </details>
+  </div>
+</article>
+
+<article class="problem-card" id="q33" data-diff="medium">
+  <div class="prob-head">
+    <div class="prob-title-wrap">
+      <h3 class="prob-title">שאלה 33 · משיכה בזווית על משטח עם חיכוך דרך משפט עבודה-אנרגיה</h3>
+      <span class="badge badge-med">בינוני</span>
+      <span class="badge badge-src">סיכום 07 · עבודה ואנרגיה</span>
+    </div>
+    <label class="solve-check">
+      <input type="checkbox" class="js-solve-cb" data-pid="q33">
+      <span>נפתר</span>
+    </label>
+  </div>
+  <div class="prob-body">
+    <p>מסה \(m = 5\,\mathrm{kg}\) מונחת במנוחה על משטח אופקי בעל מקדם חיכוך קינטי \(\mu_k = 0.25\). מפעילים עליה כוח משיכה קבוע שגודלו \(F = 40\,\mathrm{N}\) בזווית \(\gamma\) מעל האופק, שבה \(\cos\gamma = 0.8\) ו-\(\sin\gamma = 0.6\), לאורך מרחק \(d = 10\,\mathrm{m}\) (\(g = 10\,\mathrm{m/s^2}\)).</p>
+    
+    <ol class="prob-parts">
+      <li><span class="part-lbl">א.</span> מצאו את הכוח הנורמלי \(N\) ואת גודל כוח החיכוך הקינטי \(f_k\).</li><li><span class="part-lbl">ב.</span> חשבו בנפרד את עבודת הכוח המושך \(W_F\) ואת עבודת כוח החיכוך \(W_f\) לאורך המרחק \(d = 10\,\mathrm{m}\).</li><li><span class="part-lbl">ג.</span> מצאו באמצעות הרחבת משפט העבודה והאנרגיה את מהירות המסה בתום המרחק \(d = 10\,\mathrm{m}\).</li>
+    </ol>
+    <details class="panel answer-spoiler">
+      <summary><span>הצג תשובה סופית</span></summary>
+      <div class="answer-body">
+        <ul><li><span class="part-lbl">א.</span> \(N = 26\,\mathrm{N},\qquad f_k = 6.5\,\mathrm{N}\)</li><li><span class="part-lbl">ב.</span> \(W_F = +320\,\mathrm{J},\qquad W_f = -65\,\mathrm{J}\)</li><li><span class="part-lbl">ג.</span> \(v = \sqrt{102}\,\mathrm{m/s} \approx 10.10\,\mathrm{m/s}\)</li></ul>
+      </div>
+    </details>
+  </div>
+</article>
+
+<article class="problem-card" id="q34" data-diff="medium">
+  <div class="prob-head">
+    <div class="prob-title-wrap">
+      <h3 class="prob-title">שאלה 34 · עלייה במעלה מדרון מחוספס בשיטת האנרגיה</h3>
+      <span class="badge badge-med">בינוני</span>
+      <span class="badge badge-src">סיכום 07 · עבודה ואנרגיה</span>
+    </div>
+    <label class="solve-check">
+      <input type="checkbox" class="js-solve-cb" data-pid="q34">
+      <span>נפתר</span>
+    </label>
+  </div>
+  <div class="prob-body">
+    <p>גוף שמסתו \(m = 2\,\mathrm{kg}\) מונח על משטח משופע בזווית \(\beta = 30^\circ\) בגובה \(h = 2\,\mathrm{m}\) מעל הקרקע, וניתנת לו מהירות התחלתית \(V = 10\,\mathrm{m/s}\) במקביל למשטח כלפי מעלה. מקדם החיכוך הקינטי הוא \(\mu_k = \frac{1}{\sqrt{3}}\) (\(g = 10\,\mathrm{m/s^2}\)).</p>
+    
+    <ol class="prob-parts">
+      <li><span class="part-lbl">א.</span> פתחו והציבו את משוואת העבודה של הכוחות הלא-משמרים למציאת הגובה הסופי \(H\) שבו נעצר הגוף.</li><li><span class="part-lbl">ב.</span> חשבו את המרחק \(d\) שעבר הגוף לאורך המדרון ואת עבודת כוח החיכוך \(W_f\).</li><li><span class="part-lbl">ג.</span> מהו האחוז מן האנרגיה הקינטית ההתחלתית שהפך לחום עקב החיכוך?</li>
+    </ol>
+    <details class="panel answer-spoiler">
+      <summary><span>הצג תשובה סופית</span></summary>
+      <div class="answer-body">
+        <ul><li><span class="part-lbl">א.</span> \(H = h + \frac{V^2}{2g(1 + \mu_k\cot\beta)} = 4.5\,\mathrm{m}\)</li><li><span class="part-lbl">ב.</span> \(d = 5\,\mathrm{m},\qquad W_f = -50\,\mathrm{J}\)</li><li><span class="part-lbl">ג.</span> \(50\%\) מן האנרגיה הקינטית ההתחלתית (\(50\,\mathrm{J}\) מתוך \(100\,\mathrm{J}\))</li></ul>
+      </div>
+    </details>
+  </div>
+</article>
+
+<article class="problem-card" id="q35" data-diff="hard">
+  <div class="prob-head">
+    <div class="prob-title-wrap">
+      <h3 class="prob-title">שאלה 35 · לולאה אנכית עם שימור אנרגיה ובלימה על משטח מחוספס</h3>
+      <span class="badge badge-hard">מתקדם</span>
+      <span class="badge badge-src">סיכום 06 + 07 · תנועה מעגלית ואנרגיה</span>
+    </div>
+    <label class="solve-check">
+      <input type="checkbox" class="js-solve-cb" data-pid="q35">
+      <span>נפתר</span>
+    </label>
+  </div>
+  <div class="prob-body">
+    <p>תיבה קטנה במסה \(m = 2\,\mathrm{kg}\) משוחררת ממנוחה מראש מסילה חלקה בגובה \(H = 5.5\,\mathrm{m}\), גולשת לתוך לולאה מעגלית אנכית חלקה ברדיוס \(R = 2\,\mathrm{m}\), ולאחר יציאתה מהלולאה מחליקה על קטע אופקי מחוספס בעל \(\mu_k = 0.25\) עד לעצירה (\(g = 10\,\mathrm{m/s^2}\)).</p>
+    <figure class="diagram"><svg viewBox="0 0 385 180" width="380" role="img" aria-label="תרשים מסילה עם לולאה אנכית ומשטח מחוספס">
+    <line class="svg-thin" x1="20" y1="150" x2="365" y2="150"/>
+    <!-- Ramp -->
+    <path class="svg-line" d="M 38 30 Q 65 150 140 150 L 350 150"/>
+    <!-- Loop -->
+    <circle cx="195" cy="105" r="45" fill="none" stroke="#27272A" stroke-width="1.6"/>
+    <line class="svg-dash" x1="195" y1="105" x2="232" y2="79"/>
+    <text class="svg-sub" x="218" y="98">R</text>
+    <circle cx="38" cy="30" r="5" fill="#4A6580"/>
+    <text class="svg-lbl-b" x="48" y="34">m</text>
+    <line class="svg-dash" x1="38" y1="30" x2="38" y2="150"/>
+    <text class="svg-sub" x="24" y="94">H</text>
+    <!-- Rough patch at right -->
+    <rect x="268" y="150" width="82" height="8" fill="url(#hatch)" stroke="none"/>
+    <text class="svg-lbl-r" x="308" y="170" text-anchor="middle">משטח מחוספס (μ_k)</text>
+    <text class="svg-sub" x="195" y="52" text-anchor="middle">שיא הלולאה</text>
+    </svg><figcaption>גלישה מגובה \(H\) לתוך לולאה מעגלית אנכית ברדיוס \(R\) והמשך על משטח מחוספס.</figcaption></figure>
+    <ol class="prob-parts">
+      <li><span class="part-lbl">א.</span> מצאו את מהירות התיבה בתחתית הלולאה (\(h=0\)) ואת הכוח הנורמלי \(N_{\text{bot}}\) שם.</li><li><span class="part-lbl">ב.</span> מצאו את מהירות התיבה בשיא הלולאה (\(h = 2R = 4\,\mathrm{m}\)) ואת הכוח הנורמלי \(N_{\text{top}}\) שהמסילה מפעילה עליה שם.</li><li><span class="part-lbl">ג.</span> מהו הגובה המינימלי \(H_{\min}\) הנדרש כדי שהתיבה תשלים את הלולאה בלי להתנתק מן המסילה?</li><li><span class="part-lbl">ד.</span> איזה מרחק \(d\) תעבור התיבה על הקטע האופקי המחוספס עד לעצירתה המוחלטת?</li>
+    </ol>
+    <details class="panel answer-spoiler">
+      <summary><span>הצג תשובה סופית</span></summary>
+      <div class="answer-body">
+        <ul><li><span class="part-lbl">א.</span> \(v_{\text{bot}} = \sqrt{110}\,\mathrm{m/s} \approx 10.49\,\mathrm{m/s},\qquad N_{\text{bot}} = 130\,\mathrm{N}\)</li><li><span class="part-lbl">ב.</span> \(v_{\text{top}} = \sqrt{30}\,\mathrm{m/s} \approx 5.477\,\mathrm{m/s},\qquad N_{\text{top}} = 10\,\mathrm{N}\)</li><li><span class="part-lbl">ג.</span> \(H_{\min} = 2.5R = 5\,\mathrm{m}\)</li><li><span class="part-lbl">ד.</span> \(d = 22\,\mathrm{m}\)</li></ul>
+      </div>
+    </details>
+  </div>
+</article>
+
+</section>
+<section id="ch8-probs">
+  <h2 class="chapter-title">פרק 8 · קפיץ, כוח משתנה, הספק ובור פוטנציאל <span class="ltr">(36–40)</span></h2>
+  
+<article class="problem-card" id="q36" data-diff="easy">
+  <div class="prob-head">
+    <div class="prob-title-wrap">
+      <h3 class="prob-title">שאלה 36 · חוק הוק, עבודה משטח גרף F(x) וכיווץ קפיץ אופקי</h3>
+      <span class="badge badge-easy">קל</span>
+      <span class="badge badge-src">סיכום 08 · קפיץ ועבודה משתנה</span>
+    </div>
+    <label class="solve-check">
+      <input type="checkbox" class="js-solve-cb" data-pid="q36">
+      <span>נפתר</span>
+    </label>
+  </div>
+  <div class="prob-body">
+    <p>קפיץ אופקי בעל קבוע \(K = 400\,\mathrm{N/m}\) ואורך טבעי \(x_0 = 0.2\,\mathrm{m}\) מקובע בקצהו האחד לקיר.</p>
+    <figure class="diagram"><svg viewBox="0 0 365 170" width="360" role="img" aria-label="גרף כוח כתלות במיקום לחישוב עבודה">
+    <line class="svg-thin" x1="38" y1="140" x2="335" y2="140" marker-end="url(#ah)"/>
+    <line class="svg-thin" x1="48" y1="158" x2="48" y2="16" marker-end="url(#ah)"/>
+    <text class="svg-txt" x="340" y="144">x</text>
+    <text class="svg-txt" x="14" y="22">F(x)</text>
+    <!-- Trapezoid area -->
+    <polygon points="120,140 120,104 250,42 250,140" fill="#E8EEF4" stroke="none"/>
+    <line class="svg-curve" x1="48" y1="140" x2="300" y2="18"/>
+    <line class="svg-dash" x1="120" y1="104" x2="120" y2="140"/>
+    <line class="svg-dash" x1="250" y1="42" x2="250" y2="140"/>
+    <line class="svg-dash" x1="48" y1="104" x2="120" y2="104"/>
+    <line class="svg-dash" x1="48" y1="42" x2="250" y2="42"/>
+    <text class="svg-sub" x="120" y="154" text-anchor="middle">x₁</text>
+    <text class="svg-sub" x="250" y="154" text-anchor="middle">x₂</text>
+    <text class="svg-sub" x="26" y="108">F₁</text>
+    <text class="svg-sub" x="26" y="46">F₂</text>
+    <text class="svg-lbl-b" x="185" y="114" text-anchor="middle">W = שטח הטרפז</text>
+    </svg><figcaption>גרף כוח משתנה \(F(x)\) כפונקציה של המיקום — העבודה בין \(x_1\) ל-\(x_2\) שווה לשטח הטרפז.</figcaption></figure>
+    <ol class="prob-parts">
+      <li><span class="part-lbl">א.</span> מותחים את הקפיץ באיטיות מאורך \(x_1 = 0.3\,\mathrm{m}\) לאורך \(x_2 = 0.5\,\mathrm{m}\). חשבו באמצעות חישוב שטח טרפז בגרף \(F(x)\) (ובדיקה דרך \(U_K\)) את העבודה שעושה כוח הקפיץ \(W_K\) ואת העבודה שעושה הכוח החיצוני המותח.</li><li><span class="part-lbl">ב.</span> גוף שמסתו \(m = 2\,\mathrm{kg}\) נע על משטח אופקי חלק במהירות \(v_0 = 6\,\mathrm{m/s}\) ופוגע בקפיץ כשהוא רפוי (\(x_0 = 0.2\,\mathrm{m}\)). בכמה יתכווץ הקפיץ לכל היותר ברגע עצירת הגוף?</li>
+    </ol>
+    <details class="panel answer-spoiler">
+      <summary><span>הצג תשובה סופית</span></summary>
+      <div class="answer-body">
+        <ul><li><span class="part-lbl">א.</span> \(W_K = -16\,\mathrm{J},\qquad W_{\text{ext}} = +16\,\mathrm{J}\)</li><li><span class="part-lbl">ב.</span> \(d = \frac{3\sqrt{2}}{10}\,\mathrm{m} \approx 0.424\,\mathrm{m}\)</li></ul>
+      </div>
+    </details>
+  </div>
+</article>
+
+<article class="problem-card" id="q37" data-diff="medium">
+  <div class="prob-head">
+    <div class="prob-title-wrap">
+      <h3 class="prob-title">שאלה 37 · מסה התלויה על קפיץ אנכי: התארכות מרבית מול שיווי משקל</h3>
+      <span class="badge badge-med">בינוני</span>
+      <span class="badge badge-src">סיכום 08 · קפיץ אנכי</span>
+    </div>
+    <label class="solve-check">
+      <input type="checkbox" class="js-solve-cb" data-pid="q37">
+      <span>נפתר</span>
+    </label>
+  </div>
+  <div class="prob-body">
+    <p>תולים מסה \(m = 3\,\mathrm{kg}\) מן התקרה על קפיץ אנכי שקבועו \(K = 150\,\mathrm{N/m}\) כשהקפיץ רפוי לחלוטין (\(y = 0\)), ומשחררים אותה מיד ממנוחה (\(g = 10\,\mathrm{m/s^2}\)).</p>
+    <figure class="diagram"><svg viewBox="0 0 365 162" width="360" role="img" aria-label="תרשים קפיץ אנכי משוחרר ממנוחה">
+    <rect x="40" y="10" width="215" height="12" fill="url(#hatch)" stroke="#27272A" stroke-width="1.2"/>
+    <line class="svg-line" x1="40" y1="22" x2="255" y2="22"/>
+    <path class="svg-line" d="M85.0,22.0 L85.0,32.0 L91.0,33.6 L79.0,36.8 L91.0,40.0 L79.0,43.2 L91.0,46.4 L79.0,49.6 L91.0,52.8 L79.0,56.0 L91.0,59.2 L79.0,62.4 L85.0,64.0 L85.0,74.0"/>
+    <rect class="svg-box" x="69" y="74" width="32" height="22"/>
+    <text class="svg-txt" x="85" y="89" text-anchor="middle">m</text>
+    <path class="svg-line" d="M205.0,22.0 L205.0,32.0 L211.0,35.6 L199.0,42.8 L211.0,49.9 L199.0,57.1 L211.0,64.2 L199.0,71.4 L211.0,78.6 L199.0,85.8 L211.0,92.9 L199.0,100.1 L211.0,107.2 L199.0,114.4 L205.0,118.0 L205.0,128.0"/>
+    <rect class="svg-box" x="189" y="128" width="32" height="22"/>
+    <text class="svg-txt" x="205" y="143" text-anchor="middle">m</text>
+    <line class="svg-dash" x1="35" y1="74" x2="270" y2="74"/>
+    <line class="svg-dash" x1="145" y1="101" x2="270" y2="101"/>
+    <line class="svg-dash" x1="145" y1="128" x2="270" y2="128"/>
+    <text class="svg-sub" x="275" y="78">y = 0 (רפוי)</text>
+    <text class="svg-lbl-b" x="275" y="105">y_eq = mg/K</text>
+    <text class="svg-lbl-r" x="275" y="132">h_max = 2mg/K</text>
+    </svg><figcaption>שחרור מסה ממנוחה מקפיץ אנכי רפוי (\(y=0\)): השוואה בין \(y_{\text{eq}}\) ל-\(h_{\max}\).</figcaption></figure>
+    <ol class="prob-parts">
+      <li><span class="part-lbl">א.</span> מצאו באמצעות שימור אנרגיה מכנית את ההתארכות המרבית \(h_{\max}\) שאליה יורדת המסה.</li><li><span class="part-lbl">ב.</span> מצאו את התארכות שיווי המשקל \(y_{\text{eq}}\) שבה שקול הכוחות מתאפס, והסבירו מדוע \(h_{\max} = 2y_{\text{eq}}\).</li><li><span class="part-lbl">ג.</span> חשבו את המהירות המרבית \(v_{\max}\) של המסה במהלך הנפילה (רמז: היכן התאוצה מתאפסת?).</li>
+    </ol>
+    <details class="panel answer-spoiler">
+      <summary><span>הצג תשובה סופית</span></summary>
+      <div class="answer-body">
+        <ul><li><span class="part-lbl">א.</span> \(h_{\max} = 0.4\,\mathrm{m}\)</li><li><span class="part-lbl">ב.</span> \(y_{\text{eq}} = 0.2\,\mathrm{m}\) (בשיווי משקל התאוצה 0 אך המהירות בשיאה, לכן המסה ממשיכה לרדת עד \(2y_{\text{eq}}\))</li><li><span class="part-lbl">ג.</span> \(v_{\max} = \sqrt{2}\,\mathrm{m/s} \approx 1.414\,\mathrm{m/s}\)</li></ul>
+      </div>
+    </details>
+  </div>
+</article>
+
+<article class="problem-card" id="q38" data-diff="medium">
+  <div class="prob-head">
+    <div class="prob-title-wrap">
+      <h3 class="prob-title">שאלה 38 · הספק, כוחות סוס (hp), קילוואט-שעה ותחנה הידרואלקטרית</h3>
+      <span class="badge badge-med">בינוני</span>
+      <span class="badge badge-src">סיכום 08 · הספק</span>
+    </div>
+    <label class="solve-check">
+      <input type="checkbox" class="js-solve-cb" data-pid="q38">
+      <span>נפתר</span>
+    </label>
+  </div>
+  <div class="prob-body">
+    <p>השתמשו בקשרים \(P = \frac{\Delta W}{\Delta t}\), \(1\,\mathrm{hp} = 746\,\mathrm{W}\) ו-\(1\,\mathrm{kW\cdot h} = 3.6\times 10^6\,\mathrm{J}\) (\(g = 10\,\mathrm{m/s^2}\)):</p>
+    
+    <ol class="prob-parts">
+      <li><span class="part-lbl">א.</span> מנוף מרים משא במסה \(m = 500\,\mathrm{kg}\) במהירות קבועה לגובה \(h = 15\,\mathrm{m}\) במשך \(10\,\mathrm{s}\). מהו ההספק הדרוש בואט ובכוחות סוס (<span class='ltr'>hp</span>)?</li><li><span class="part-lbl">ב.</span> במפל מים נופלים \(2000\,\mathrm{kg}\) של מים בכל שנייה מגובה \(40\,\mathrm{m}\). מהו הספק המפל בוואט ובקילוואט, וכמה אנרגיה (ב-<span class='ltr'>kW·h</span> ובג׳אול) מפיק המפל במשך \(5\) שעות עבודה?</li><li><span class="part-lbl">ג.</span> מנוע מכונית (\(m = 1000\,\mathrm{kg}\)) מאיץ את המכונית ממנוחה למהירות \(72\,\mathrm{km/h}\) תוך \(8\,\mathrm{s}\) על כביש אופקי (ללא הפסדים). מהו ההספק הממוצע של המנוע ב-<span class='ltr'>hp</span>?</li>
+    </ol>
+    <details class="panel answer-spoiler">
+      <summary><span>הצג תשובה סופית</span></summary>
+      <div class="answer-body">
+        <ul><li><span class="part-lbl">א.</span> \(P = 7500\,\mathrm{W} \approx 10.05\,\mathrm{hp}\)</li><li><span class="part-lbl">ב.</span> \(P = 8.0\times 10^5\,\mathrm{W} = 800\,\mathrm{kW};\qquad E_{5\mathrm{h}} = 4000\,\mathrm{kW\cdot h} = 1.44\times 10^{10}\,\mathrm{J}\)</li><li><span class="part-lbl">ג.</span> \(P_{\text{avg}} = 25000\,\mathrm{W} \approx 33.51\,\mathrm{hp}\)</li></ul>
+      </div>
+    </details>
+  </div>
+</article>
+
+<article class="problem-card" id="q39" data-diff="medium">
+  <div class="prob-head">
+    <div class="prob-title-wrap">
+      <h3 class="prob-title">שאלה 39 · אנרגיה פוטנציאלית חד-ממדית, שיווי משקל ומחסום פוטנציאל</h3>
+      <span class="badge badge-med">בינוני</span>
+      <span class="badge badge-src">סיכום 08 · פוטנציאל וכוח משמר</span>
+    </div>
+    <label class="solve-check">
+      <input type="checkbox" class="js-solve-cb" data-pid="q39">
+      <span>נפתר</span>
+    </label>
+  </div>
+  <div class="prob-body">
+    <p>חלקיק שמסתו \(m = 2\,\mathrm{kg}\) נע לאורך ציר \(x\) תחת השפעת כוח משמר שפונקציית האנרגיה הפוטנציאלית שלו (בג׳אול, כאשר \(x\) במטרים) היא: $$U(x) = x^3 - 6x^2 + 9x$$</p>
+    
+    <ol class="prob-parts">
+      <li><span class="part-lbl">א.</span> מצאו את ביטוי הכוח \(F(x)\) הפועל על החלקיק.</li><li><span class="part-lbl">ב.</span> מצאו את שתי נקודות שיווי המשקל של החלקיק וסווגו אותן לנקודה יציבה ולנקודה בלתי-יציבה.</li><li><span class="part-lbl">ג.</span> החלקיק נמצא בתחתית הבור היציב. מהי המהירות המינימלית \(v_{\text{esc}}\) שיש להעניק לו שמאלה כדי שיעבור את מחסום הפוטנציאל?</li><li><span class="part-lbl">ד.</span> אם משחררים את החלקיק ממנוחה ב-\(x = 2\,\mathrm{m}\), מה תהיה מהירותו המרבית ואיפה תתקבל?</li>
+    </ol>
+    <details class="panel answer-spoiler">
+      <summary><span>הצג תשובה סופית</span></summary>
+      <div class="answer-body">
+        <ul><li><span class="part-lbl">א.</span> \(F(x) = (-3x^2 + 12x - 9)\,\mathrm{N}\)</li><li><span class="part-lbl">ב.</span> \(x = 1\,\mathrm{m}\) בלתי-יציב (\(U(1)=4\,\mathrm{J}\)); \(x = 3\,\mathrm{m}\) יציב (\(U(3)=0\,\mathrm{J}\))</li><li><span class="part-lbl">ג.</span> \(v_{\text{esc}} = 2\,\mathrm{m/s}\)</li><li><span class="part-lbl">ד.</span> \(v_{\max} = \sqrt{2}\,\mathrm{m/s} \approx 1.414\,\mathrm{m/s}\) בנקודה \(x = 3\,\mathrm{m}\)</li></ul>
+      </div>
+    </details>
+  </div>
+</article>
+
+<article class="problem-card" id="q40" data-diff="hard">
+  <div class="prob-head">
+    <div class="prob-title-wrap">
+      <h3 class="prob-title">שאלה 40 · בור פוטנציאל לנרד-ג׳ונס של מולקולה דו-אטומית</h3>
+      <span class="badge badge-hard">מתקדם</span>
+      <span class="badge badge-src">סיכום 08 · לנרד-ג׳ונס</span>
+    </div>
+    <label class="solve-check">
+      <input type="checkbox" class="js-solve-cb" data-pid="q40">
+      <span>נפתר</span>
+    </label>
+  </div>
+  <div class="prob-body">
+    <p>האינטראקציה בין שני אטומים ניטרליים מתוארת ע״י פוטנציאל לנרד-ג׳ונס: $$U(x) = \frac{a}{x^{12}} - \frac{b}{x^6}$$ כאשר \(a, b &gt; 0\) הם קבועים חיוביים ו-\(x\) הוא המרחק בין האטומים.</p>
+    <figure class="diagram"><svg viewBox="0 0 375 180" width="370" role="img" aria-label="תרשים פוטנציאל לנרד-ג'ונס">
+    <line class="svg-thin" x1="30" y1="80" x2="350" y2="80" marker-end="url(#ah)"/>
+    <line class="svg-thin" x1="42" y1="168" x2="42" y2="14" marker-end="url(#ah)"/>
+    <text class="svg-txt" x="355" y="84">x</text>
+    <text class="svg-txt" x="14" y="20">U(x)</text>
+    <path class="svg-curve" d="M 74 16 C 84 68, 92 146, 128 146 C 174 146, 224 94, 338 84"/>
+    <circle cx="91" cy="80" r="3" fill="#18181B"/>
+    <text class="svg-sub" x="98" y="73">x₀</text>
+    <circle cx="128" cy="146" r="3.5" fill="#527363"/>
+    <line class="svg-dash" x1="128" y1="80" x2="128" y2="146"/>
+    <text fill="#527363" font-size="11" font-weight="600" x="128" y="72" text-anchor="middle">x_min</text>
+    <line class="svg-dash" x1="42" y1="146" x2="128" y2="146"/>
+    <text class="svg-lbl-b" x="48" y="158">−U_min (אנרגיית קשר)</text>
+    <text class="svg-lbl-r" x="72" y="34">דחייה (F &gt; 0)</text>
+    <text class="svg-lbl-b" x="215" y="114">משיכה (F &lt; 0)</text>
+    </svg><figcaption>פוטנציאל לנרד-ג׳ונס \(U(x) = a/x^{12} - b/x^6\): תחתית הבור \(x_{\min}\), אזור דחייה ואזור משיכה.</figcaption></figure>
+    <ol class="prob-parts">
+      <li><span class="part-lbl">א.</span> מצאו פרמטרית את המרחק \(x_0\) שבו \(U(x_0) = 0\), ואת ביטוי הכוח \(F(x) = -\frac{dU}{dx}\).</li><li><span class="part-lbl">ב.</span> מצאו פרמטרית את מרחק שיווי המשקל היציב \(x_{\min}\) בתחתית הבור ואת אנרגיית הקשר \(E_{\text{bind}} = -U(x_{\min})\).</li><li><span class="part-lbl">ג.</span> הציבו כעת \(a = 4.096\times 10^{-19}\,\mathrm{J\cdot nm^{12}}\) ו-\(b = 1.28\times 10^{-20}\,\mathrm{J\cdot nm^6}\) (כאשר \(x\) נמדד בננומטר). חשבו את \(x_{\min}\) (ב-<span class='ltr'>nm</span>) ואת אנרגיית הקשר \(E_{\text{bind}}\) (בג׳אול).</li><li><span class="part-lbl">ד.</span> קבעו אם הכוח ב-\(x = 1\,\mathrm{nm}\) וב-\(x = 3\,\mathrm{nm}\) הוא כוח דחייה או משיכה, ונמקו.</li>
+    </ol>
+    <details class="panel answer-spoiler">
+      <summary><span>הצג תשובה סופית</span></summary>
+      <div class="answer-body">
+        <ul><li><span class="part-lbl">א.</span> \(x_0 = \left(\frac{a}{b}\right)^{1/6},\qquad F(x) = \frac{12a}{x^{13}} - \frac{6b}{x^7}\)</li><li><span class="part-lbl">ב.</span> \(x_{\min} = \left(\frac{2a}{b}\right)^{1/6},\qquad E_{\text{bind}} = \frac{b^2}{4a}\)</li><li><span class="part-lbl">ג.</span> \(x_{\min} = 2\,\mathrm{nm},\qquad E_{\text{bind}} = 1.0\times 10^{-22}\,\mathrm{J}\)</li><li><span class="part-lbl">ד.</span> ב-\(x=1\,\mathrm{nm} &lt; x_{\min}\): כוח דחייה (\(F &gt; 0\)); ב-\(x=3\,\mathrm{nm} &gt; x_{\min}\): כוח משיכה (\(F &lt; 0\))</li></ul>
+      </div>
+    </details>
+  </div>
+</article>
+
+</section>
+
+<section id="ch9-boss">
+  <h2 class="chapter-title">פרק 9 · שאלות משולבות ברמת מבחן <span class="ltr">(41–46)</span></h2>
+  
+<article class="problem-card" id="q41" data-diff="boss">
+  <div class="prob-head">
+    <div class="prob-title-wrap">
+      <h3 class="prob-title">שאלה 41 · שיגור מקפיץ, מעבר על משטח מחוספס, עלייה חלקה וזריקה משופעת</h3>
+      <span class="badge badge-boss">רמת מבחן</span>
+      <span class="badge badge-src">שילוב נושאים · 03 + 05a + 07 + 08</span>
+    </div>
+    <label class="solve-check">
+      <input type="checkbox" class="js-solve-cb" data-pid="q41">
+      <span>נפתר</span>
+    </label>
+  </div>
+  <div class="prob-body">
+    <p>גוש במסה \(m = 1\,\mathrm{kg}\) דוחס קפיץ אופקי שקבועו \(K = 800\,\mathrm{N/m}\) בשיעור \(d = 0.5\,\mathrm{m}\) ומשוחרר ממנוחה. לאחר היפרדותו מהקפיץ הרפוי הוא מחליק על קטע אופקי מחוספס באורך \(L = 2\,\mathrm{m}\) (\(\mu_k = 0.5\)), עולה על רמפה חלקה לגובה \(h = 1.8\,\mathrm{m}\) מעל הקרקע, וניתק ממנה בזווית \(\alpha = 30^\circ\) מעל האופק (\(g = 10\,\mathrm{m/s^2}\)).</p>
+    
+    <ol class="prob-parts">
+      <li><span class="part-lbl">א.</span> חשבו את האנרגיה הפוטנציאלית האלסטית ההתחלתית ואת עבודת החיכוך בקטע האופקי.</li><li><span class="part-lbl">ב.</span> מהו גודל המהירות \(v_{\text{launch}}\) של הגוש ברגע הניתוק מקצה הרמפה?</li><li><span class="part-lbl">ג.</span> מצאו את שיא הגובה \(y_{\max}\) מעל הקרקע, את זמן השהייה באוויר מרגע הניתוק ועד הפגיעה בקרקע (\(y = 0\)), ואת הטווח האופקי \(R\) מקצה הרמפה.</li><li><span class="part-lbl">ד.</span> בדקו באמצעות שימור אנרגיה את מהירות הפגיעה בקרקע \(v_{\text{hit}}\).</li>
+    </ol>
+    <details class="panel answer-spoiler">
+      <summary><span>הצג תשובה סופית</span></summary>
+      <div class="answer-body">
+        <ul><li><span class="part-lbl">א.</span> \(U_{K,0} = 100\,\mathrm{J},\qquad W_f = -10\,\mathrm{J}\)</li><li><span class="part-lbl">ב.</span> \(v_{\text{launch}} = 12\,\mathrm{m/s}\)</li><li><span class="part-lbl">ג.</span> \(y_{\max} = 3.6\,\mathrm{m},\quad t_{\text{air}} = 0.6(1+\sqrt{2})\,\mathrm{s} \approx 1.449\,\mathrm{s},\quad R = 3.6\sqrt{3}(1+\sqrt{2})\,\mathrm{m} \approx 15.05\,\mathrm{m}\)</li><li><span class="part-lbl">ד.</span> \(v_{\text{hit}} = 6\sqrt{5}\,\mathrm{m/s} \approx 13.42\,\mathrm{m/s}\)</li></ul>
+      </div>
+    </details>
+  </div>
+</article>
+
+<article class="problem-card" id="q42" data-diff="boss">
+  <div class="prob-head">
+    <div class="prob-title-wrap">
+      <h3 class="prob-title">שאלה 42 · לולאה אנכית, קטע מחוספס וקפיץ בולם עם החזרה</h3>
+      <span class="badge badge-boss">רמת מבחן</span>
+      <span class="badge badge-src">שילוב נושאים · 06 + 07 + 08</span>
+    </div>
+    <label class="solve-check">
+      <input type="checkbox" class="js-solve-cb" data-pid="q42">
+      <span>נפתר</span>
+    </label>
+  </div>
+  <div class="prob-body">
+    <p>תיבה קטנה במסה \(m = 2\,\mathrm{kg}\) גולשת ממנוחה מראש מסילה חלקה בגובה \(H = 5.2\,\mathrm{m}\), משלימה לולאה מעגלית אנכית חלקה ברדיוס \(R = 1.6\,\mathrm{m}\), עוברת משטח אופקי מחוספס באורך \(L = 4\,\mathrm{m}\) (\(\mu_k = 0.4\)), ופוגעת בקפיץ בולם אופקי שקבועו \(K = 900\,\mathrm{N/m}\) המונח על קטע חלק (\(g = 10\,\mathrm{m/s^2}\)).</p>
+    
+    <ol class="prob-parts">
+      <li><span class="part-lbl">א.</span> מצאו את הכוח הנורמלי \(N_{\text{top}}\) שהמסילה מפעילה על התיבה בשיא הלולאה (\(h = 2R = 3.2\,\mathrm{m}\)).</li><li><span class="part-lbl">ב.</span> חשבו את מהירות התיבה רגע לפני הפגיעה בקפיץ ואת הכיווץ המרבי \(d\) של הקפיץ.</li><li><span class="part-lbl">ג.</span> הקפיץ הודף את התיבה חזרה שמאלה דרך אותו קטע מחוספס באורך \(L = 4\,\mathrm{m}\). לאיזה גובה מרבי \(h_{\text{ret}}\) תעלה התיבה חזרה על המסילה החלקה?</li>
+    </ol>
+    <details class="panel answer-spoiler">
+      <summary><span>הצג תשובה סופית</span></summary>
+      <div class="answer-body">
+        <ul><li><span class="part-lbl">א.</span> \(N_{\text{top}} = 30\,\mathrm{N}\) (כלפי מטה)</li><li><span class="part-lbl">ב.</span> \(v_{\text{spr}} = 6\sqrt{2}\,\mathrm{m/s} \approx 8.485\,\mathrm{m/s},\qquad d = 0.4\,\mathrm{m}\)</li><li><span class="part-lbl">ג.</span> \(h_{\text{ret}} = 2.0\,\mathrm{m}\)</li></ul>
+      </div>
+    </details>
+  </div>
+</article>
+
+<article class="problem-card" id="q43" data-diff="boss">
+  <div class="prob-head">
+    <div class="prob-title-wrap">
+      <h3 class="prob-title">שאלה 43 · כננת על מדרון מחוספס: תחילת תנועה, הספק וקריעת כבל</h3>
+      <span class="badge badge-boss">רמת מבחן</span>
+      <span class="badge badge-src">שילוב נושאים · 04 + 05a + 08</span>
+    </div>
+    <label class="solve-check">
+      <input type="checkbox" class="js-solve-cb" data-pid="q43">
+      <span>נפתר</span>
+    </label>
+  </div>
+  <div class="prob-body">
+    <p>כננת מושכת ארגז במסה \(m = 10\,\mathrm{kg}\) באמצעות כבל המקביל למדרון משופע בזווית \(30^\circ\). מקדמי החיכוך הם \(\mu_s = 0.6\) ו-\(\mu_k = \frac{1}{2\sqrt{3}}\) (\(g = 10\,\mathrm{m/s^2}\)).</p>
+    
+    <ol class="prob-parts">
+      <li><span class="part-lbl">א.</span> מהו הכוח המינימלי \(F_{\min}\) שנדרש מהכבל כדי להזיז את הארגז ממנוחה במעלה המדרון?</li><li><span class="part-lbl">ב.</span> הכננת מושכת את הארגז במעלה המדרון במהירות קבועה \(v = 4\,\mathrm{m/s}\). מצאו את המתיחות \(T\) בכבל ואת ההספק \(P\) שמספקת הכננת.</li><li><span class="part-lbl">ג.</span> מגדילים את מתיחות הכבל ל-\(T' = 115\,\mathrm{N}\). מהי תאוצת הארגז ומהו ההספק הרגעי ברגע שמהירותו מגיעה ל-\(v' = 5\,\mathrm{m/s}\)?</li><li><span class="part-lbl">ד.</span> ברגע שמהירות הארגז בעלייה היא \(6\,\mathrm{m/s}\) נקרע הכבל. תוך כמה זמן ייעצר הארגז, איזה מרחק יעבור מרגע הקריעה, והאם יישאר במקום או יחליק מטה?</li>
+    </ol>
+    <details class="panel answer-spoiler">
+      <summary><span>הצג תשובה סופית</span></summary>
+      <div class="answer-body">
+        <ul><li><span class="part-lbl">א.</span> \(F_{\min} = (50 + 30\sqrt{3})\,\mathrm{N} \approx 101.96\,\mathrm{N}\)</li><li><span class="part-lbl">ב.</span> \(T = 75\,\mathrm{N},\qquad P = 300\,\mathrm{W}\)</li><li><span class="part-lbl">ג.</span> \(a = 4\,\mathrm{m/s^2},\qquad P' = 575\,\mathrm{W}\)</li><li><span class="part-lbl">ד.</span> \(t = 0.8\,\mathrm{s},\quad d = 2.4\,\mathrm{m}\); הארגז יישאר במנוחה בשיא (\(f_{s,\max} = 30\sqrt{3} \approx 51.96\,\mathrm{N} &gt; 50\,\mathrm{N}\))</li></ul>
+      </div>
+    </details>
+  </div>
+</article>
+
+<article class="problem-card" id="q44" data-diff="boss">
+  <div class="prob-head">
+    <div class="prob-title-wrap">
+      <h3 class="prob-title">שאלה 44 · סף תנועה, ניתוק מהמשטח, עבודה-אנרגיה והספק במשיכה בזווית</h3>
+      <span class="badge badge-boss">רמת מבחן</span>
+      <span class="badge badge-src">שילוב נושאים · 05a + 07 + 08</span>
+    </div>
+    <label class="solve-check">
+      <input type="checkbox" class="js-solve-cb" data-pid="q44">
+      <span>נפתר</span>
+    </label>
+  </div>
+  <div class="prob-body">
+    <p>תיבה שמסתה \(m = 5\,\mathrm{kg}\) מונחת במנוחה על רצפה אופקית (\(\mu_s = 0.5,\; \mu_k = 0.4,\; g = 10\,\mathrm{m/s^2}\)). מושכים אותה בכוח \(F\) המופעל בזווית \(\alpha\) מעל האופק, שעבורה \(\cos\alpha = 0.8\) ו-\(\sin\alpha = 0.6\).</p>
+    
+    <ol class="prob-parts">
+      <li><span class="part-lbl">א.</span> מהו הכוח המינימלי \(F_{\text{start}}\) שיגרום לתיבה להתחיל לנוע?</li><li><span class="part-lbl">ב.</span> החל מאיזה כוח \(F_{\text{lift}}\) תתנתק התיבה מהרצפה?</li><li><span class="part-lbl">ג.</span> מושכים את התיבה ממנוחה בכוח \(F = 50\,\mathrm{N}\) לאורך מרחק \(d = 5\,\mathrm{m}\). חשבו באמצעות עבודה ואנרגיה את מהירות התיבה בסוף הקטע ואת הספק הכוח המושך ברגע זה.</li>
+    </ol>
+    <details class="panel answer-spoiler">
+      <summary><span>הצג תשובה סופית</span></summary>
+      <div class="answer-body">
+        <ul><li><span class="part-lbl">א.</span> \(F_{\text{start}} = \frac{250}{11}\,\mathrm{N} \approx 22.73\,\mathrm{N}\)</li><li><span class="part-lbl">ב.</span> \(F_{\text{lift}} = \frac{250}{3}\,\mathrm{N} \approx 83.33\,\mathrm{N}\)</li><li><span class="part-lbl">ג.</span> \(v = 8\,\mathrm{m/s},\qquad P_F = 320\,\mathrm{W}\)</li></ul>
+      </div>
+    </details>
+  </div>
+</article>
+
+<article class="problem-card" id="q45" data-diff="boss">
+  <div class="prob-head">
+    <div class="prob-title-wrap">
+      <h3 class="prob-title">שאלה 45 · דיסקה מסתובבת עם קפיץ רדיאלי וחיכוך סטטי דו-כיווני</h3>
+      <span class="badge badge-boss">רמת מבחן</span>
+      <span class="badge badge-src">שילוב נושאים · 05a + 06 + 08</span>
+    </div>
+    <label class="solve-check">
+      <input type="checkbox" class="js-solve-cb" data-pid="q45">
+      <span>נפתר</span>
+    </label>
+  </div>
+  <div class="prob-body">
+    <p>גוש שמסתו \(m = 2\,\mathrm{kg}\) מונח על משטח אופקי מסתובב (\(\mu_s = 0.5,\; g = 10\,\mathrm{m/s^2}\)) במרחק \(R = 0.5\,\mathrm{m}\) מציר הסיבוב, ומחובר לציר באמצעות קפיץ אופקי שקבועו \(K = 200\,\mathrm{N/m}\) ואורכו הטבעי \(R_0 = 0.3\,\mathrm{m}\).</p>
+    
+    <ol class="prob-parts">
+      <li><span class="part-lbl">א.</span> באיזו מהירות זוויתית \(\omega_0\) יהיה כוח החיכוך הסטטי הפועל על הגוש שווה לאפס בדיוק?</li><li><span class="part-lbl">ב.</span> מצאו את המהירות הזוויתית המינימלית \(\omega_{\min}\) ואת המהירות הזוויתית המרבית \(\omega_{\max}\) שבהן הגוש נשאר במנוחה יחסית לדיסקה ברדיוס \(R = 0.5\,\mathrm{m}\) בלי להחליק פנימה או החוצה.</li><li><span class="part-lbl">ג.</span> נניח כעת שהדיסקה <u>חלקה</u> לחלוטין (\(\mu_s = 0\)) ומסתובבת במהירות זוויתית קבועה \(\omega = 5\,\mathrm{rad/s}\). באיזה רדיוס שיווי משקל \(R_{\text{eq}}\) יסתובב הגוש?</li>
+    </ol>
+    <details class="panel answer-spoiler">
+      <summary><span>הצג תשובה סופית</span></summary>
+      <div class="answer-body">
+        <ul><li><span class="part-lbl">א.</span> \(\omega_0 = 2\sqrt{10}\,\mathrm{rad/s} \approx 6.325\,\mathrm{rad/s}\)</li><li><span class="part-lbl">ב.</span> \(\omega_{\min} = \sqrt{30}\,\mathrm{rad/s} \approx 5.477\,\mathrm{rad/s},\qquad \omega_{\max} = 5\sqrt{2}\,\mathrm{rad/s} \approx 7.071\,\mathrm{rad/s}\)</li><li><span class="part-lbl">ג.</span> \(R_{\text{eq}} = 0.4\,\mathrm{m}\)</li></ul>
+      </div>
+    </details>
+  </div>
+</article>
+
+<article class="problem-card" id="q46" data-diff="boss">
+  <div class="prob-head">
+    <div class="prob-title-wrap">
+      <h3 class="prob-title">שאלה 46 · מסלול ירח כבידתי וניתוח יציבות בבור פוטנציאל דו-קוטבי</h3>
+      <span class="badge badge-boss">רמת מבחן</span>
+      <span class="badge badge-src">שילוב נושאים · כוחות + 06 + 08</span>
+    </div>
+    <label class="solve-check">
+      <input type="checkbox" class="js-solve-cb" data-pid="q46">
+      <span>נפתר</span>
+    </label>
+  </div>
+  <div class="prob-body">
+    <p>כוכב לכת כדורי שמסתו \(M_p = 4.0\times 10^{24}\,\mathrm{kg}\) ורדיוסו \(R_p = 5.0\times 10^6\,\mathrm{m}\) מוקף בירח קטן הנע במסלול מעגלי ברדיוס \(r = 2.0\times 10^8\,\mathrm{m}\) (\(G = 6.67\times 10^{-11}\,\mathrm{m^3/(kg\cdot s^2)}\)).</p>
+    
+    <ol class="prob-parts">
+      <li><span class="part-lbl">א.</span> חשבו את תאוצת הנפילה החופשית \(g_p\) על פני הכוכב ואת המהירות הקווית וזמן ההקפה של הירח.</li><li><span class="part-lbl">ב.</span> בניסוי במעבדה על פני הכוכב נע חלקיק (\(m = 2\,\mathrm{kg}\)) בציר \(x\) תחת כוח משמר \(F(x) = (-16x + 4x^3)\,\mathrm{N}\) (בחרו \(U(0) = 0\)). מצאו את פונקציית האנרגיה הפוטנציאלית \(U(x)\).</li><li><span class="part-lbl">ג.</span> מצאו וסווגו את כל נקודות שיווי המשקל של החלקיק, וחשבו את המהירות המינימלית \(v_{\text{esc}}\) ב-\(x = 0\) הדרושה כדי לעבור את מחסום הפוטנציאל.</li>
+    </ol>
+    <details class="panel answer-spoiler">
+      <summary><span>הצג תשובה סופית</span></summary>
+      <div class="answer-body">
+        <ul><li><span class="part-lbl">א.</span> \(g_p \approx 10.67\,\mathrm{m/s^2},\quad v_{\text{moon}} \approx 1.155\times 10^3\,\mathrm{m/s},\quad T_{\text{moon}} \approx 1.088\times 10^6\,\mathrm{s}\) (\(\approx 12.6\,\text{ימים}\))</li><li><span class="part-lbl">ב.</span> \(U(x) = (8x^2 - x^4)\,\mathrm{J}\)</li><li><span class="part-lbl">ג.</span> \(x=0\) יציב (\(U=0\)), \(x=\pm 2\,\mathrm{m}\) בלתי-יציבים (\(U=16\,\mathrm{J}\)); \(v_{\text{esc}} = 4\,\mathrm{m/s}\)</li></ul>
+      </div>
+    </details>
+  </div>
+</article>
+
+</section>
+<section id="ch10-sim">
+  <h2 class="chapter-title">פרק 10 · <span class="ltr">3</span> סימולציות מבחן מלאות <span class="ltr">(47–52)</span></h2>
+  <p>שלוש בחינות סימולציה מלאות במתכונת מבחן (שתי שאלות בנות <span class="ltr">50</span> נקודות כל אחת, משך זמן מומלץ: <span class="ltr">90</span> דקות). מומלץ לפתור כל סימולציה ברצף עם טיימר ודף הנוסחאות בלבד.</p>
+  
+<div class="sim-group" id="sim-1">
+  <div class="sim-banner">
+    <h3 class="sim-banner-title">סימולציה 1 · מתכונת מבחן מלאה</h3>
+    <span class="sim-banner-meta">2 שאלות · 100 נק׳ · 90 דקות</span>
+  </div>
+  
+<article class="problem-card" id="q47" data-diff="sim">
+  <div class="prob-head">
+    <div class="prob-title-wrap">
+      <h3 class="prob-title">שאלה 47 · סימולציה 1 · שאלה 1: וקטורים, אינטגרציה, זריקה מעל קיר וגלגלת עם חיכוך (50 נק׳)</h3>
+      <span class="badge badge-boss">סימולציית מבחן</span>
+      <span class="badge badge-src">סימולציה 1 · 4 סעיפים בלתי-תלויים</span>
+    </div>
+    <label class="solve-check">
+      <input type="checkbox" class="js-solve-cb" data-pid="q47">
+      <span>נפתר</span>
+    </label>
+  </div>
+  <div class="prob-body">
+    <p>שאלה זו מורכבת מארבעה סעיפים עצמאיים המכסים את המחצית הראשונה של הקורס (\(g = 10\,\mathrm{m/s^2}\)):</p>
+    
+    <ol class="prob-parts">
+      <li><span class="part-lbl">א.</span> <strong>וקטורים והצגה פולרית:</strong> נתונים \(\vec a = (6\hat x + 2\hat y)\,\mathrm{m}\) ו-\(\vec b = (-2\hat x + 4\hat y)\,\mathrm{m}\). מצאו את \(\vec a + \vec b\), את וקטור היחידה בכיוון \(\vec b - \vec a\), ואת ההצגה הפולרית \((r,\theta)\) של הווקטור \(\vec c = (-3\sqrt{3}\,\hat x + 3\hat y)\,\mathrm{m}\).</li><li><span class="part-lbl">ב.</span> <strong>אינטגרציה מתאוצה:</strong> חלקיק נע בתאוצה \(\vec a(t) = (4\hat x - 6t\,\hat y)\,\mathrm{m/s^2}\) עם \(\vec v(0) = (-4\hat x + 3\hat y)\,\mathrm{m/s}\) ו-\(\vec r(0) = 2\hat x\,\mathrm{m}\). מצאו את \(\vec v(t)\), את \(\vec r(t)\) ואת המהירות הממוצעת בין \(t = 0\) ל-\(t = 2\,\mathrm{s}\).</li><li><span class="part-lbl">ג.</span> <strong>זריקה מעל מכשול:</strong> כדור נזרק מן הקרקע במהירות \(\vec v_0 = (15\hat x + 20\hat y)\,\mathrm{m/s}\). מצאו את שיא הגובה \(y_{\max}\), את הטווח האופקי \(R\), ובדקו באיזה גובה עובר הכדור מעל קיר בגובה \(16\,\mathrm{m}\) המוצב במרחק \(x = 30\,\mathrm{m}\).</li><li><span class="part-lbl">ד.</span> <strong>חיכוך סטטי וקינטי עם גלגלת:</strong> מסה \(m_1 = 5\,\mathrm{kg}\) מונחת על שולחן אופקי מחוספס (\(\mu_s = 0.5,\; \mu_k = 0.3\)) ומחוברת דרך גלגלת אידיאלית בקצה השולחן למסה תלויה \(m_2\). מצאו את המסה המרבית \(m_{2,\max}\) למנוחה, ועבור \(m_2 = 5\,\mathrm{kg}\) מצאו את התאוצה \(a\) ואת המתיחות \(T\).</li>
+    </ol>
+    <details class="panel answer-spoiler">
+      <summary><span>הצג תשובה סופית</span></summary>
+      <div class="answer-body">
+        <ul><li><span class="part-lbl">א.</span> \(\vec a+\vec b = (4\hat x + 6\hat y)\,\mathrm{m};\quad \hat u_{\vec b-\vec a} = \frac{-4\hat x + \hat y}{\sqrt{17}};\quad \vec c:\; r=6\,\mathrm{m},\; \theta = 150^\circ\)</li><li><span class="part-lbl">ב.</span> \(\vec v(t) = (4t-4)\hat x + (3-3t^2)\hat y\,\mathrm{m/s};\quad \vec r(t) = (2t^2-4t+2)\hat x + (3t-t^3)\hat y\,\mathrm{m};\quad \vec v_{0,2} = -1\hat y\,\mathrm{m/s}\)</li><li><span class="part-lbl">ג.</span> \(y_{\max} = 20\,\mathrm{m},\quad R = 60\,\mathrm{m};\quad\) ב-\(x=30\,\mathrm{m}\): \(y(2\,\mathrm{s}) = 20\,\mathrm{m} &gt; 16\,\mathrm{m}\) (עובר מעל הקיר במרווח \(4\,\mathrm{m}\))</li><li><span class="part-lbl">ד.</span> \(m_{2,\max} = 2.5\,\mathrm{kg};\quad\) עבור \(m_2 = 5\,\mathrm{kg}\): \(a = 3.5\,\mathrm{m/s^2},\quad T = 32.5\,\mathrm{N}\)</li></ul>
+      </div>
+    </details>
+  </div>
+</article>
+
+<article class="problem-card" id="q48" data-diff="sim">
+  <div class="prob-head">
+    <div class="prob-title-wrap">
+      <h3 class="prob-title">שאלה 48 · סימולציה 1 · שאלה 2: תנועה מעגלית, מדרון עם חיכוך, קפיץ אנכי, הספק ופוטנציאל (50 נק׳)</h3>
+      <span class="badge badge-boss">סימולציית מבחן</span>
+      <span class="badge badge-src">סימולציה 1 · 4 סעיפים בלתי-תלויים</span>
+    </div>
+    <label class="solve-check">
+      <input type="checkbox" class="js-solve-cb" data-pid="q48">
+      <span>נפתר</span>
+    </label>
+  </div>
+  <div class="prob-body">
+    <p>שאלה זו בוחנת ארבעה כלים מרכזיים מהמחצית השנייה של הקורס (\(g = 10\,\mathrm{m/s^2}\)):</p>
+    
+    <ol class="prob-parts">
+      <li><span class="part-lbl">א.</span> <strong>תנועה מעגלית קצובה:</strong> אבן במסה \(m = 0.5\,\mathrm{kg}\) מסתובבת במעגל אופקי חלק על שולחן בקצה חוט באורך \(R = 0.8\,\mathrm{m}\) בתדירות \(f = \frac{5}{\pi}\,\mathrm{Hz}\). מצאו את \(\omega\), את המהירות הקווית \(v\), את התאוצה הצנטריפטלית \(a_c\) ואת המתיחות \(T\).</li><li><span class="part-lbl">ב.</span> <strong>עבודה וחיכוך במדרון:</strong> גוף במסה \(m = 4\,\mathrm{kg}\) נורה מתחתית מדרון בזווית \(45^\circ\) (\(\mu_k = 0.2\)) במהירות \(V = 12\,\mathrm{m/s}\) כלפי מעלה. מצאו את שיא הגובה \(H\) שאליו יגיע ואת העבודה \(W_f\) שביצע החיכוך.</li><li><span class="part-lbl">ג.</span> <strong>קפיץ אנכי משוחרר ממנוחה:</strong> תולים מסה \(m = 2\,\mathrm{kg}\) על קפיץ אנכי רפוי (\(K = 100\,\mathrm{N/m}\)) ומשחררים ממנוחה. מצאו את ההתארכות המרבית \(h_{\max}\), את נקודת שיווי המשקל \(y_{\text{eq}}\), ואת המהירות המרבית \(v_{\max}\).</li><li><span class="part-lbl">ד.</span> <strong>הספק ובור פוטנציאל:</strong> מנוע מרים משא במסה \(400\,\mathrm{kg}\) לגובה \(20\,\mathrm{m}\) במשך \(10\,\mathrm{s}\) במהירות קבועה — מצאו את הספקו ב-\(\mathrm{W}\) וב-\(\mathrm{hp}\). בנפרד, נתון \(U(x) = (2x^3 - 15x^2 + 36x)\,\mathrm{J}\): מצאו את \(F(x)\) וסווגו את נקודות שיווי המשקל.</li>
+    </ol>
+    <details class="panel answer-spoiler">
+      <summary><span>הצג תשובה סופית</span></summary>
+      <div class="answer-body">
+        <ul><li><span class="part-lbl">א.</span> \(\omega = 10\,\mathrm{rad/s},\quad v = 8\,\mathrm{m/s},\quad a_c = 80\,\mathrm{m/s^2},\quad T = 40\,\mathrm{N}\)</li><li><span class="part-lbl">ב.</span> \(H = 6\,\mathrm{m},\qquad W_f = -48\,\mathrm{J}\)</li><li><span class="part-lbl">ג.</span> \(h_{\max} = 0.4\,\mathrm{m},\quad y_{\text{eq}} = 0.2\,\mathrm{m},\quad v_{\max} = \sqrt{2}\,\mathrm{m/s} \approx 1.414\,\mathrm{m/s}\)</li><li><span class="part-lbl">ד.</span> \(P = 8000\,\mathrm{W} \approx 10.72\,\mathrm{hp};\quad F(x) = (-6x^2+30x-36)\,\mathrm{N}\);\; \(x=2\,\mathrm{m}\) בלתי-יציב (\(U=28\,\mathrm{J}\)), \(x=3\,\mathrm{m}\) יציב (\(U=27\,\mathrm{J}\))</li></ul>
+      </div>
+    </details>
+  </div>
+</article>
+
+</div>
+
+<div class="sim-group" id="sim-2">
+  <div class="sim-banner">
+    <h3 class="sim-banner-title">סימולציה 2 · מתכונת מבחן מלאה</h3>
+    <span class="sim-banner-meta">2 שאלות · 100 נק׳ · 90 דקות</span>
+  </div>
+  
+<article class="problem-card" id="q49" data-diff="sim">
+  <div class="prob-head">
+    <div class="prob-title-wrap">
+      <h3 class="prob-title">שאלה 49 · סימולציה 2 · שאלה 1: מכפלה סקלרית, זמן תגובה ובלימה, דחיפה בזווית ומטוטלת קונית (50 נק׳)</h3>
+      <span class="badge badge-boss">סימולציית מבחן</span>
+      <span class="badge badge-src">סימולציה 2 · 4 סעיפים בלתי-תלויים</span>
+    </div>
+    <label class="solve-check">
+      <input type="checkbox" class="js-solve-cb" data-pid="q49">
+      <span>נפתר</span>
+    </label>
+  </div>
+  <div class="prob-body">
+    <p>פתרו כל סעיף בנפרד לפי הנתונים שבו (\(g = 10\,\mathrm{m/s^2}\)):</p>
+    
+    <ol class="prob-parts">
+      <li><span class="part-lbl">א.</span> <strong>וקטורים ומכפלה סקלרית:</strong> נתונים \(\vec A = (2\hat x - 4\hat y + 4\hat z)\,\mathrm{m}\) ו-\(\vec B = (3\hat x + 4\hat y)\,\mathrm{m}\). מצאו את \(\hat A\), את המכפלה הסקלרית \(\vec A\cdot\vec B\), ואת הזווית \(\alpha\) ביניהם.</li><li><span class="part-lbl">ב.</span> <strong>זמן תגובה ובלימה:</strong> מכונית נוסעת במהירות \(90\,\mathrm{km/h}\). הנהג מבחין במכשול ומגיב כעבור \(t_r = 0.8\,\mathrm{s}\) (תנועה במהירות קבועה), ולאחר מכן בולם בתאוטה קבועה שגודלה \(5\,\mathrm{m/s^2}\) עד עצירה. מהו מרחק העצירה הכולל ומהו זמן העצירה הכולל?</li><li><span class="part-lbl">ג.</span> <strong>דחיפה בזווית עם חיכוך:</strong> דוחפים תיבה במסה \(m = 8\,\mathrm{kg}\) על רצפה (\(\mu_k = 0.25\)) בכוח \(F = 50\,\mathrm{N}\) הפועל בזווית \(\alpha\) מתחת לאופק (\(\cos\alpha = 0.8,\; \sin\alpha = 0.6\)). מצאו את \(N\), את \(f_k\) ואת תאוצת התיבה.</li><li><span class="part-lbl">ד.</span> <strong>מטוטלת קונית:</strong> מסה \(m = 1.5\,\mathrm{kg}\) קשורה לחוט באורך \(l = 2.0\,\mathrm{m}\) וסובבת במעגל אופקי בזווית קבועה \(\alpha\) עם האנך (\(\cos\alpha = 0.8,\; \sin\alpha = 0.6\)). מצאו את \(T\), את \(\omega\) ואת מהירות המסה \(v\).</li>
+    </ol>
+    <details class="panel answer-spoiler">
+      <summary><span>הצג תשובה סופית</span></summary>
+      <div class="answer-body">
+        <ul><li><span class="part-lbl">א.</span> \(\hat A = \frac{1}{3}\hat x - \frac{2}{3}\hat y + \frac{2}{3}\hat z,\quad \vec A\cdot\vec B = -10\,\mathrm{m^2},\quad \alpha = \arccos\!\left(-\frac{1}{3}\right) \approx 109.47^\circ\)</li><li><span class="part-lbl">ב.</span> \(d_{\text{tot}} = 82.5\,\mathrm{m},\qquad t_{\text{tot}} = 5.8\,\mathrm{s}\)</li><li><span class="part-lbl">ג.</span> \(N = 110\,\mathrm{N},\quad f_k = 27.5\,\mathrm{N},\quad a = 1.5625\,\mathrm{m/s^2}\)</li><li><span class="part-lbl">ד.</span> \(T = 18.75\,\mathrm{N},\quad \omega = 2.5\,\mathrm{rad/s},\quad v = 3\,\mathrm{m/s}\)</li></ul>
+      </div>
+    </details>
+  </div>
+</article>
+
+<article class="problem-card" id="q50" data-diff="sim">
+  <div class="prob-head">
+    <div class="prob-title-wrap">
+      <h3 class="prob-title">שאלה 50 · סימולציה 2 · שאלה 2: הפלת מטען, גרף F(x), לולאה עם קפיץ ולנרד-ג׳ונס (50 נק׳)</h3>
+      <span class="badge badge-boss">סימולציית מבחן</span>
+      <span class="badge badge-src">סימולציה 2 · 4 סעיפים בלתי-תלויים</span>
+    </div>
+    <label class="solve-check">
+      <input type="checkbox" class="js-solve-cb" data-pid="q50">
+      <span>נפתר</span>
+    </label>
+  </div>
+  <div class="prob-body">
+    <p>שאלה זו בוחנת יישומי קינמטיקה, עבודה משתנה, שימור אנרגיה ובורות פוטנציאל (\(g = 10\,\mathrm{m/s^2}\)):</p>
+    
+    <ol class="prob-parts">
+      <li><span class="part-lbl">א.</span> <strong>שחרור חבילה ממטוס:</strong> מטוס טס אופקית בגובה \(H = 720\,\mathrm{m}\) במהירות \(v_p = 540\,\mathrm{km/h}\) ומשחרר חבילה. מצאו את זמן הנפילה, את המרחק האופקי מנקודת השחרור ועד הפגיעה, ואת גודל המהירות ברגע הפגיעה בקרקע.</li><li><span class="part-lbl">ב.</span> <strong>עבודה מכוח משתנה בגרף:</strong> על גוף במסה \(m = 6\,\mathrm{kg}\) במנוחה ב-\(x = 0\) פועל כוח חד-ממדי \(F(x)\) העולה ליניארית מ-\(0\) ב-\(x=0\) ל-\(80\,\mathrm{N}\) ב-\(x=4\,\mathrm{m}\), נשאר קבוע על \(80\,\mathrm{N}\) בקטע \([4, 7]\,\mathrm{m}\), ויורד ליניארית חזרה ל-\(0\) ב-\(x=9\,\mathrm{m}\). מצאו את העבודה הכוללת ואת מהירות הגוף ב-\(x = 9\,\mathrm{m}\).</li><li><span class="part-lbl">ג.</span> <strong>לולאה אנכית וקפיץ בולם:</strong> גוף במסה \(m = 1\,\mathrm{kg}\) גולש ממנוחה מגובה \(H = 4.5\,\mathrm{m}\) במסילה חלקה לתוך לולאה אנכית ברדיוס \(R = 1.5\,\mathrm{m}\), יוצא למישור אופקי חלק ומתנגש בקפיץ שקבועו \(K = 1000\,\mathrm{N/m}\). מצאו את \(N_{\text{top}}\) בשיא הלולאה ואת הכיווץ המרבי \(d\) של הקפיץ.</li><li><span class="part-lbl">ד.</span> <strong>לנרד-ג׳ונס והספק מפל:</strong> בפוטנציאל \(U(x) = \frac{a}{x^{12}} - \frac{b}{x^6}\) נתונים \(a = 6.4\times 10^{-19}\,\mathrm{J\cdot nm^{12}}\) ו-\(b = 2.0\times 10^{-20}\,\mathrm{J\cdot nm^6}\) — מצאו את \(x_{\min}\) ואת \(E_{\text{bind}}\). בנוסף, במפל מים זורמים \(1500\,\mathrm{kg/s}\) מגובה \(50\,\mathrm{m}\): מהו הספק המפל וכמה <span class='ltr'>kW·h</span> יפיק בשעתיים?</li>
+    </ol>
+    <details class="panel answer-spoiler">
+      <summary><span>הצג תשובה סופית</span></summary>
+      <div class="answer-body">
+        <ul><li><span class="part-lbl">א.</span> \(t = 12\,\mathrm{s},\quad x_f = 1800\,\mathrm{m},\quad v_{\text{hit}} = 30\sqrt{41}\,\mathrm{m/s} \approx 192.09\,\mathrm{m/s}\)</li><li><span class="part-lbl">ב.</span> \(W = 480\,\mathrm{J},\qquad v(9\,\mathrm{m}) = 4\sqrt{10}\,\mathrm{m/s} \approx 12.65\,\mathrm{m/s}\)</li><li><span class="part-lbl">ג.</span> \(N_{\text{top}} = 10\,\mathrm{N},\qquad d = 0.3\,\mathrm{m}\)</li><li><span class="part-lbl">ד.</span> \(x_{\min} = 2\,\mathrm{nm},\; E_{\text{bind}} = 1.5625\times 10^{-22}\,\mathrm{J};\quad P = 750\,\mathrm{kW},\; E_{2\mathrm{h}} = 1500\,\mathrm{kW\cdot h}\)</li></ul>
+      </div>
+    </details>
+  </div>
+</article>
+
+</div>
+
+<div class="sim-group" id="sim-3">
+  <div class="sim-banner">
+    <h3 class="sim-banner-title">סימולציה 3 · מתכונת מבחן מלאה</h3>
+    <span class="sim-banner-meta">2 שאלות · 100 נק׳ · 90 דקות</span>
+  </div>
+  
+<article class="problem-card" id="q51" data-diff="sim">
+  <div class="prob-head">
+    <div class="prob-title-wrap">
+      <h3 class="prob-title">שאלה 51 · סימולציה 3 · שאלה 1: פולינום, זריקה מגובה, שלושה חוטים ומדרון מחוספס (50 נק׳)</h3>
+      <span class="badge badge-boss">סימולציית מבחן</span>
+      <span class="badge badge-src">סימולציה 3 · 4 סעיפים בלתי-תלויים</span>
+    </div>
+    <label class="solve-check">
+      <input type="checkbox" class="js-solve-cb" data-pid="q51">
+      <span>נפתר</span>
+    </label>
+  </div>
+  <div class="prob-body">
+    <p>פתרו כל סעיף בנפרד על סמך הנתונים שבו (\(g = 10\,\mathrm{m/s^2}\)):</p>
+    
+    <ol class="prob-parts">
+      <li><span class="part-lbl">א.</span> <strong>קינמטיקה ודרך כוללת:</strong> חלקיק נע לאורך ציר \(x\) לפי \(x(t) = (2t^3 - 9t^2 + 12t - 4)\,\mathrm{m}\). מצאו את \(\vec v(t)\) ו-\(\vec a(t)\), את זמני העצירה הרגעית, ואת סך הדרך שעבר החלקיק בפרק הזמן \(t \in [0, 3\,\mathrm{s}]\).</li><li><span class="part-lbl">ב.</span> <strong>זריקה מגובה:</strong> אבן נזרקת מגובה \(H = 25\,\mathrm{m}\) במהירות \(u = 20\,\mathrm{m/s}\) ובזווית \(30^\circ\) מעל האופק. מצאו את שיא הגובה \(y_{\max}\), את זמן הפגיעה בקרקע (\(y=0\)), ואת גודל מהירות הפגיעה בקרקע.</li><li><span class="part-lbl">ג.</span> <strong>שיווי משקל של שלושה חוטים:</strong> מסה \(m = 10\,\mathrm{kg}\) תלויה מצומת של שני חוטים לתקרה בזוויות \(37^\circ\) (\(\cos 37^\circ = 0.8,\; \sin 37^\circ = 0.6\)) ו-\(53^\circ\) (\(\cos 53^\circ = 0.6,\; \sin 53^\circ = 0.8\)) ביחס לתקרה. מצאו את המתיחויות \(T_1\) ו-\(T_2\).</li><li><span class="part-lbl">ד.</span> <strong>מדרון מחוספס עם גלגלת:</strong> מסה \(m_1 = 6\,\mathrm{kg}\) מונחת על מדרון בזווית \(30^\circ\) (\(\mu_s = \frac{1}{\sqrt{3}},\; \mu_k = \frac{1}{2\sqrt{3}}\)) ומחוברת בחוט מעל גלגלת למסה תלויה \(m_2\). מצאו את טווח המנוחה \([m_{2,\min},\, m_{2,\max}]\), ועבור \(m_2 = 9\,\mathrm{kg}\) מצאו את \(a\) ואת \(T\).</li>
+    </ol>
+    <details class="panel answer-spoiler">
+      <summary><span>הצג תשובה סופית</span></summary>
+      <div class="answer-body">
+        <ul><li><span class="part-lbl">א.</span> \(\vec v(t)=(6t^2-18t+12)\hat x\,\mathrm{m/s},\; \vec a(t)=(12t-18)\hat x\,\mathrm{m/s^2}\); עצירות ב-\(t=1,2\,\mathrm{s}\); סך דרך: \(11\,\mathrm{m}\)</li><li><span class="part-lbl">ב.</span> \(y_{\max} = 30\,\mathrm{m},\quad t_{\text{hit}} = (1+\sqrt{6})\,\mathrm{s} \approx 3.449\,\mathrm{s},\quad v_{\text{hit}} = 30\,\mathrm{m/s}\)</li><li><span class="part-lbl">ג.</span> \(T_1 = 60\,\mathrm{N},\qquad T_2 = 80\,\mathrm{N}\)</li><li><span class="part-lbl">ד.</span> \(m_2 \in [0,\, 6]\,\mathrm{kg};\quad\) עבור \(m_2 = 9\,\mathrm{kg}\): \(a = 3\,\mathrm{m/s^2},\quad T = 63\,\mathrm{N}\)</li></ul>
+      </div>
+    </details>
+  </div>
+</article>
+
+<article class="problem-card" id="q52" data-diff="sim">
+  <div class="prob-head">
+    <div class="prob-title-wrap">
+      <h3 class="prob-title">שאלה 52 · סימולציה 3 · שאלה 2: עקומה ורוטור, מסלול לוויין, קפיץ וחיכוך, פוטנציאל והספק (50 נק׳)</h3>
+      <span class="badge badge-boss">סימולציית מבחן</span>
+      <span class="badge badge-src">סימולציה 3 · 4 סעיפים בלתי-תלויים</span>
+    </div>
+    <label class="solve-check">
+      <input type="checkbox" class="js-solve-cb" data-pid="q52">
+      <span>נפתר</span>
+    </label>
+  </div>
+  <div class="prob-body">
+    <p>פתרו כל סעיף בנפרד על סמך הנתונים שבו (\(g = 10\,\mathrm{m/s^2}\)):</p>
+    
+    <ol class="prob-parts">
+      <li><span class="part-lbl">א.</span> <strong>תנועה מעגלית בהטיה וברוטור:</strong> מהי המהירות המדויקת למעבר עקומה חלקה בשיפוע \(30^\circ\) וברדיוס \(R = 90\sqrt{3}\,\mathrm{m}\)? בנפרד, ברוטור גלילי ברדיוס \(R_0 = 4\,\mathrm{m}\) ומקדם חיכוך סטטי \(\mu_s = 0.4\), מהי \(\omega_{\min}\) שתמנע החלקה מטה?</li><li><span class="part-lbl">ב.</span> <strong>כבידה ותנועה מעגלית:</strong> לוויין סובב במסלול מעגלי ברדיוס \(r = 8.0\times 10^6\,\mathrm{m}\) סביב כוכב שמסתו \(M_p = 3.0\times 10^{24}\,\mathrm{kg}\) (\(G = 6.67\times 10^{-11}\,\mathrm{m^3/(kg\cdot s^2)}\)). מצאו את מהירות הלוויין \(v\) ואת זמן המחזור \(T\).</li><li><span class="part-lbl">ג.</span> <strong>קפיץ ומשטח מחוספס:</strong> גוש במסה \(m = 2\,\mathrm{kg}\) דוחס קפיץ אופקי (\(K = 800\,\mathrm{N/m}\)) בשיעור \(d = 0.3\,\mathrm{m}\) ומשוחרר. האזור שמתחת לקפיץ חלק, ומנקודת הרפיון והלאה המשטח מחוספס (\(\mu_k = 0.3\)). מצאו את המהירות בנקודת הרפיון ואת מרחק הבלימה \(s\) על המשטח המחוספס.</li><li><span class="part-lbl">ד.</span> <strong>פוטנציאל חד-ממדי והספק ב-hp:</strong> נתון \(U(x) = (x^4 - 8x^2 + 16)\,\mathrm{J}\) עבור מסה \(m = 2\,\mathrm{kg}\). מצאו את \(F(x)\), סווגו את נקודות שיווי המשקל, ומצאו מהי המהירות המינימלית ב-\(x = 2\,\mathrm{m}\) כדי לחצות את \(x = 0\). בנוסף, מכונית נוסעת במהירות קבועה \(v = 15\,\mathrm{m/s}\) מול כוח התנגדות \(746\,\mathrm{N}\) — מהו הספק המנוע ב-<span class='ltr'>hp</span>?</li>
+    </ol>
+    <details class="panel answer-spoiler">
+      <summary><span>הצג תשובה סופית</span></summary>
+      <div class="answer-body">
+        <ul><li><span class="part-lbl">א.</span> \(v = 30\,\mathrm{m/s} = 108\,\mathrm{km/h};\qquad \omega_{\min} = 2.5\,\mathrm{rad/s}\)</li><li><span class="part-lbl">ב.</span> \(v \approx 5.001\times 10^3\,\mathrm{m/s},\qquad T \approx 1.005\times 10^4\,\mathrm{s}\)</li><li><span class="part-lbl">ג.</span> \(v_{\text{rel}} = 6\,\mathrm{m/s},\qquad s = 6\,\mathrm{m}\)</li><li><span class="part-lbl">ד.</span> \(F(x) = (-4x^3+16x)\,\mathrm{N}\);\; \(x=0\) בלתי-יציב (\(16\,\mathrm{J}\)), \(x=\pm 2\,\mathrm{m}\) יציבים (\(0\,\mathrm{J}\));\; \(v_{\min} = 4\,\mathrm{m/s}\);\; \(P = 15\,\mathrm{hp}\)</li></ul>
+      </div>
+    </details>
+  </div>
+</article>
+
+</div>
+
+</section>
+
+
+      <footer class="doc-footer">
+        <span>מאגר שאלות במכניקה · מבוסס על סיכומי 01–08 וכוחות</span>
+        <span>שמירת התקדמות מקומית בדפדפן</span>
+      </footer>
+    </main>
+  </div>
+</div>
+</body>
+</html>
