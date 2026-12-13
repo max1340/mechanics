@@ -905,6 +905,108 @@ details.answer-spoiler > summary {
   }
 }
 
+/* Apple-style 3s Minimalist Splash Screen ("67") */
+html.is-splash-active,
+html.is-splash-active body {
+  overflow: hidden;
+}
+
+.splash-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at 50% 45%, #FFFFFF 0%, #F5F5F7 65%, #ECECEF 100%);
+  direction: ltr;
+  user-select: none;
+  pointer-events: all;
+  opacity: 1;
+  transition: opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1), transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.splash-screen.is-leaving {
+  opacity: 0;
+  transform: scale(1.025);
+  pointer-events: none;
+}
+
+.splash-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.splash-numeral {
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', system-ui, sans-serif;
+  font-size: clamp(6.5rem, 26vw, 15.5rem);
+  font-weight: 700;
+  letter-spacing: -0.055em;
+  line-height: 0.9;
+  color: #1D1D1F;
+  font-variant-numeric: tabular-nums;
+  animation: splashReveal 2.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  will-change: transform, opacity, filter;
+}
+
+.splash-line {
+  inline-size: 64px;
+  block-size: 2px;
+  background: rgba(29, 29, 31, 0.12);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.splash-line-fill {
+  inline-size: 100%;
+  block-size: 100%;
+  background: #1D1D1F;
+  transform-origin: left center;
+  transform: scaleX(0);
+  animation: splashProgress 2.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes splashReveal {
+  0% {
+    opacity: 0;
+    transform: scale(0.9) translateY(10px);
+    filter: blur(12px);
+  }
+  34% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+    filter: blur(0);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1.02) translateY(0);
+    filter: blur(0);
+  }
+}
+
+@keyframes splashProgress {
+  0% {
+    transform: scaleX(0);
+  }
+  15% {
+    transform: scaleX(0.08);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .splash-numeral,
+  .splash-line-fill {
+    animation: none;
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+
 /* Print Stylesheet */
 @media print {
   @page {
@@ -916,7 +1018,7 @@ details.answer-spoiler > summary {
     font-size: 11pt;
     line-height: 1.5;
   }
-  .mobile-bar, aside.toc, .filter-bar, .toc-actions, .solve-check, #btn-sidebar-collapse, #btn-sidebar-open {
+  .splash-screen, .mobile-bar, aside.toc, .filter-bar, .toc-actions, .solve-check, #btn-sidebar-collapse, #btn-sidebar-open {
     display: none !important;
   }
   .layout-shell {
@@ -943,6 +1045,19 @@ details.answer-spoiler > summary {
 </style>
 <script defer>
 document.addEventListener('DOMContentLoaded', () => {
+  // 0. Apple-style 3s splash screen ("67")
+  const splash = document.getElementById('splash-screen');
+  if (splash) {
+    document.documentElement.classList.add('is-splash-active');
+    window.setTimeout(() => {
+      splash.classList.add('is-leaving');
+      document.documentElement.classList.remove('is-splash-active');
+    }, 2450);
+    window.setTimeout(() => {
+      splash.remove();
+    }, 3000);
+  }
+
   // 1. Render KaTeX formulas
   if (typeof renderMathInElement === 'function') {
     renderMathInElement(document.body, {
@@ -1143,6 +1258,12 @@ document.addEventListener('DOMContentLoaded', () => {
 </script>
 </head>
 <body data-storage-key="huji_mech_tuchman_zadachnik_v1">
+<div id="splash-screen" class="splash-screen" dir="ltr" aria-hidden="true">
+  <div class="splash-inner">
+    <div class="splash-numeral">67</div>
+    <div class="splash-line"><div class="splash-line-fill"></div></div>
+  </div>
+</div>
 
 <svg aria-hidden="true" width="0" height="0" style="position:absolute;overflow:hidden">
   <defs>
